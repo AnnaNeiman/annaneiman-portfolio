@@ -6,9 +6,9 @@
 # checks in tests/, shows what changed, then commits and (after a y) pushes.
 #
 # Usage:  ./scripts/sync-portfolio.sh
-# Source: PORTFOLIO_SRC overrides the site folder. The default is the Eleventy worktree until that branch is merged into sidecar main.
+# Source: PORTFOLIO_SRC overrides the site folder. The default is sidecar main.
 set -euo pipefail
-SRC="${PORTFOLIO_SRC:-/Users/Anna/sidecar/.worktrees/portfolio-eleventy-case-template/anna/portfolio/site}"
+SRC="${PORTFOLIO_SRC:-/Users/Anna/sidecar/anna/portfolio/site}"
 DST="$HOME/annaneiman-portfolio"
 BASE="${BASE_PATH:-/annaneiman-portfolio}"   # use BASE_PATH= (empty) once annaneiman.design points here
 OUT="$(mktemp -d)"
