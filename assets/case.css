@@ -171,6 +171,14 @@ html:not(.js) .c-cs-acc__ico::after { display: none; }
 .c-cs-lane__fade { position: absolute; top: 0; right: 0; bottom: 0; width: 28px; pointer-events: none; background: linear-gradient(to right, rgb(243 241 236 / 0), rgb(243 241 236 / 0.6)); transition: opacity var(--motion-duration-fast) linear; }
 .c-cs-lane[data-edge="end"] .c-cs-lane__fade { opacity: 0; }
 .c-cs-lane__row { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; }
+/* The row sticks to the bottom of the screen while its lane is on screen, so Previous and Next stay in reach while a tall card is read.
+   It sits inside the lane, so it lets go after the lane. scroll-padding-bottom keeps focused items clear of it (WCAG 2.4.11).
+   On short screens (landscape, zoom) it stays in place to give the screen back (WCAG 1.4.10). */
+.c-cs-lane__row { position: sticky; bottom: 0; z-index: 5; margin-inline: calc(-1 * var(--cs-pad)); padding: var(--space-2) var(--cs-pad) calc(var(--space-2) + env(safe-area-inset-bottom));
+  margin-block: calc(-1 * (var(--space-2) + var(--border-hairline))) calc(-1 * var(--space-2)); /* resting layout keeps the Figma heights */
+  background: var(--color-bg); border-top: var(--border-hairline) solid var(--color-rule-subtle); }
+html:has(.c-cs-lane) { scroll-padding-bottom: 80px; }
+@media (max-height: 500px) { .c-cs-lane__row { position: static; margin: 0; padding: 0; border-top: 0; } }
 .c-cs-lane__pos { flex: 1; margin: 0; font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-family); letter-spacing: var(--type-caption-track); }
 .c-cs-lane__btn { all: unset; box-sizing: border-box; display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; cursor: pointer; border: var(--border-strong) solid var(--color-rule); border-radius: var(--radius-pill); }
 .c-cs-lane__btn svg { width: 24px; height: 24px; fill: none; stroke: var(--color-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

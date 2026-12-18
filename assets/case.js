@@ -33,7 +33,8 @@
       if (btn.disabled === off) return;
       const had = document.activeElement === btn;
       btn.disabled = off;
-      if (off && had) other.focus();
+      /* preventScroll: focusing a button in a sticky bar otherwise scrolls the page to the bar's unstuck spot. */
+      if (off && had) other.focus({ preventScroll: true });
     };
     const update = () => {
       const max = track.scrollWidth - track.clientWidth;
