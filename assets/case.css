@@ -65,6 +65,14 @@
 .c-cs-demo__prog { display: flex; gap: var(--space-2); padding-top: var(--space-2); height: 10px; }
 .c-cs-demo__prog i { position: relative; flex: 1; height: 2px; overflow: hidden; background: var(--color-rule-subtle); }
 .c-cs-demo__prog i[data-on]::after { content: ""; position: absolute; inset: 0; background: var(--color-accent); transform-origin: 0 50%; animation: c-cs-fill 6s linear infinite; }
+/* Clickable steps (case.js wraps each line in a button). The button is 24px tall for the tap target (WCAG 2.5.8), and its negative
+   margins keep the 10px Figma height. Done steps show full; a step the reader picked shows full and stays put. */
+.c-cs-demo[data-steps] .c-cs-demo__prog i[data-on]::after { animation-iteration-count: 1; animation-fill-mode: forwards; }
+.c-cs-demo__seg { all: unset; box-sizing: border-box; position: relative; flex: 1; display: flex; align-items: center; height: 24px; margin-block: -11px; cursor: pointer; }
+.c-cs-demo__seg i { flex: 1; }
+.c-cs-demo__seg:hover i { background: var(--color-rule); }
+.c-cs-demo__seg:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: 0; }
+.c-cs-demo__prog i[data-done]::after, .c-cs-demo__prog i[data-on][data-picked]::after { content: ""; position: absolute; inset: 0; background: var(--color-accent); animation: none; transform: none; }
 .c-cs-demo[data-paused] .c-cs-demo__prog i[data-on]::after { animation-play-state: paused; }
 @keyframes c-cs-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .c-cs-demo__prog i[data-on]::after { animation: none; transform: scaleX(1); } }

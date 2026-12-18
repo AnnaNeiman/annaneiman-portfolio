@@ -132,5 +132,39 @@
     set(reduced.matches);
     reduced.addEventListener('change', (e) => { if (e.matches) set(true); });
     b.addEventListener('click', () => set(!demo.hasAttribute('data-paused')));
+    /* Clickable steps. Each progress line becomes a button that jumps to its step and pauses, so the step stays put
+       (W3C carousel pattern: a reader's choice stops rotation). While playing, each line fills and hands off to the next,
+       looping, and the Pause button stops it (WCAG 2.2.2). The step name is announced only while paused (aria-live off while rotating). */
+    const names = (demo.dataset.steps || '').split('|').filter(Boolean);
+    const prog = demo.querySelector('.c-cs-demo__prog'), lines = [...prog.querySelectorAll('i')];
+    if (names.length !== lines.length) return;
+    const stepBox = demo.querySelector('.c-cs-demo__step'), num = stepBox.querySelector('b'), label = stepBox.querySelector('span');
+    const preview = demo.querySelector('.c-cs-demo__preview');
+    prog.removeAttribute('aria-hidden'); prog.setAttribute('role', 'group'); prog.setAttribute('aria-label', 'Demo steps');
+    const segs = lines.map((line, k) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'c-cs-demo__seg';
+      btn.setAttribute('aria-label', `Step ${k + 1} of ${lines.length}, ${names[k]}`);
+      line.replaceWith(btn); btn.appendChild(line);
+      return btn;
+    });
+    let cur = 0;
+    const show = (k, picked) => {
+      cur = k;
+      lines.forEach((line, j) => {
+        line.removeAttribute('data-on'); line.removeAttribute('data-picked'); line.toggleAttribute('data-done', j < k);
+        segs[j].toggleAttribute('aria-current', j === k); if (j === k) segs[j].setAttribute('aria-current', 'step');
+      });
+      void lines[k].offsetWidth; /* restart the fill */
+      lines[k].setAttribute('data-on', ''); lines[k].toggleAttribute('data-picked', !!picked);
+      num.textContent = String(k + 1).padStart(2, '0'); label.textContent = names[k];
+      preview.setAttribute('aria-label', preview.getAttribute('aria-label').replace(/step \d+: [^.]*\./, `step ${k + 1}: ${names[k]}.`));
+    };
+    const live = () => stepBox.setAttribute('aria-live', demo.hasAttribute('data-paused') ? 'polite' : 'off');
+    new MutationObserver(() => { live(); if (!demo.hasAttribute('data-paused') && lines[cur].hasAttribute('data-picked')) show(cur); })
+      .observe(demo, { attributes: true, attributeFilter: ['data-paused'] });
+    live(); show(0);
+    prog.addEventListener('animationend', (e) => { if (!demo.hasAttribute('data-paused') && e.target === lines[cur]) show((cur + 1) % lines.length); });
+    segs.forEach((btn, k) => btn.addEventListener('click', () => { set(true); show(k, true); }));
   });
 })();
