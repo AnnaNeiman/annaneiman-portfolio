@@ -8,8 +8,10 @@ import { dirname, resolve } from "path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SITE = resolve(__dirname, "..");
-const FILES = ["index.html", "marketplace.html", "case-2.html", "case-3.html", "case-4.html", "case-5.html"];
+import { PAGES, PREFIX } from "./site.mjs";
+const FILES = PAGES.map((p) => p + ".html");
 let problems = [];
+const swaps = new Set();
 const note = (m) => console.log("  • " + m);
 
 // collect all ids present across both pages (for cross-page #frag like case-study.html#x)
@@ -33,8 +35,9 @@ for (const f of FILES) {
       // An intentional inert placeholder link (href="#" with aria-disabled="true", e.g. the
       // .livelink.static on the lorem case-study pages) is NOT a dead end — allow it.
       const inert = /<a[^>]*href="#"[^>]*aria-disabled="true"/.test(src);
-      if (h === "#" && inert) {
-        // allowed intentional placeholder — skip
+      if (h === "#") {
+        // Placeholder slots (Resume, LinkedIn, GitHub) are reported, not failed, until the real URLs go in.
+        swaps.add(f);
       } else {
         problems.push(`${f}: bare dead-end href "${h || "(empty)"}"`);
       }
@@ -47,7 +50,8 @@ for (const f of FILES) {
       // external — checked for rel/noopener below
     } else {
       // local path, optionally with #frag
-      const [path, frag] = h.split("#");
+      const [rawPath, frag] = h.split("#");
+      const path = rawPath.startsWith(PREFIX + "/") ? rawPath.slice(PREFIX.length + 1) : rawPath;
       if (path) {
         const target = resolve(SITE, path);
         if (!existsSync(target)) problems.push(`${f}: local link "${path}" → missing file`);
@@ -73,6 +77,7 @@ for (const f of FILES) {
 
 // pre-public swap slots (report, do not fail)
 console.log("\n=== pre-public swap slots (report-only) ===");
+for (const f of swaps) note(`${f}: has href="#" placeholder links (Resume, LinkedIn, GitHub). Replace before announcing`);
 for (const f of FILES) {
   if (/linkedin\.com\/"/.test(html[f]) || /href="https:\/\/www\.linkedin\.com\/"/.test(html[f]))
     note(`${f}: LinkedIn href is the generic root — swap to the real profile pre-public`);

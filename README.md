@@ -6,74 +6,49 @@ Personal portfolio and case-study site for **Anna Neiman**, Senior Product Desig
 **Live:** https://annaneiman.github.io/annaneiman-portfolio/ (custom domain `annaneiman.design` to follow)
 
 ## Stack
-
-Intentionally a **zero-dependency static site** — hand-written semantic HTML, a
-token-driven CSS system, and a small amount of vanilla JS for progressive
-enhancement (scroll-spy, count-ups, reveal animations). No framework, no build
-step: the site runs straight from the files.
+Plain HTML, CSS and a little vanilla JS, built to static HTML with Eleventy in the sidecar
+workspace (`anna/portfolio/site`). This repo holds the **built output**, so Pages serves it as-is.
+Links are built for the project URL (`BASE_PATH=/annaneiman-portfolio`). Build without it once the
+custom domain points here.
 
 ```
 .
-├── index.html            # homepage (hero, work, about, contact)
-├── marketplace.html      # case study — Spectrum App Store (0→1 streaming marketplace)
-├── case-2…5.html         # additional case studies
-├── assets/
-│   ├── styles.css        # canonical design tokens + base (single source of truth)
-│   ├── index.css         # homepage components
-│   └── case-study.css    # case-study components
-├── resume.pdf
-└── .agents/verify/       # dev-only verification harness (not shipped)
+├── index.html, marketplace.html, covid-test-to-treat.html, ai-process.html, case-template.html
+├── assets/               # tokens.css, base.css, components.css, case.css, JS, fonts
+├── nav-options/, snapshot-options/   # design option pages kept as reference URLs
+├── resume.pdf            # placeholder
+├── scripts/sync-portfolio.sh   # build in sidecar, copy here, check, commit, push
+└── tests/                # dev-only checks (axe, links), run by CI. Not shipped
 ```
+
+**Don't edit the HTML or CSS here.** Edit in sidecar and run `./scripts/sync-portfolio.sh`. It
+overwrites everything outside `tests/`, `scripts/` and `.github/`.
 
 ## Design-system notes
-
-- **Tokens are the single source of truth.** All color, type, spacing (8px scale),
-  radius, and shadow live in `assets/styles.css` `:root` and are referenced
-  everywhere else — no hard-coded values.
-- **Page-scoped overrides.** Case-study visual treatments are scoped behind a
-  `.mp` body class so shared stylesheets can be reused across pages without leak.
-- **Accessibility is built in, not bolted on.** Semantic landmarks, one `h1` per
-  page, visible focus states (never removed), `prefers-reduced-motion` honored,
-  AA-contrast color pairings, and ARIA only where semantics fall short.
-
-## Local development
-
-No build required — open `index.html` in a browser, or serve statically:
-
+- **Tokens are the single source of truth.** `assets/tokens.css` is generated from the Figma
+  Breakpoint variables in sidecar. Don't edit it by hand.
+- **Accessibility is built in.** Semantic landmarks, one `h1` per page, visible focus states,
+  `prefers-reduced-motion` honored, AA contrast, and ARIA only where native semantics fall short.
+## Local preview
+The built links start with `/annaneiman-portfolio/`, so preview from sidecar instead:
+`cd anna/portfolio/site && npm run serve`, then open http://localhost:8080/ (Eleventy picks the next free port if 8080 is busy).
+## Checks
+Dev-only checks under `tests/`, also run by CI on every push to `main`. They serve this folder
+under `/annaneiman-portfolio/`, the way Pages does.
 ```bash
-npx serve .
-# or: python3 -m http.server
+cd tests && npm install
+node axe.mjs     # axe-core WCAG 2.1 A/AA + best practice; fails on serious or critical
+node links.mjs   # in-page anchors, local files, unsafe _blank
 ```
-
-## Verification harness
-
-Checks under `tests/` (Playwright + axe-core + stylelint +
-html-validate + prettier). Not part of the shipped site.
-
-```bash
-cd tests
-npm install
-node run.mjs       # overflow, console errors, interactions at 5 breakpoints
-node axe.mjs       # accessibility (WCAG 2.1 A/AA tags) — target: 0 violations
-node links.mjs     # link integrity
-```
-
-## Syncing updates from the workspace
-
-Day-to-day edits happen in the shared `sidecar` workspace (where project context
-and collaboration live). This repo is the clean, canonical home for the site.
-To bring the latest site changes over:
-
+Known placeholder exceptions are printed as KNOWN (hero demo text, home card image labels) and
+`href="#"` placeholder links are reported. Fix both before the site is announced.
+`run.mjs` and the other scripts in `tests/` were written for the old static site and aren't run.
+## Publishing
 ```bash
 ./scripts/sync-portfolio.sh
 ```
-
-The script compares by *prettier-normalized content* (so formatting never counts
-as a change), previews exactly what differs, waits for confirmation, formats to
-this repo's standard, runs the accessibility gate (`axe` — must be 0 violations),
-commits locally, and — once a GitHub remote is configured — offers to push.
-One-way only: sidecar → this repo.
-
+Builds the Eleventy site in sidecar, copies the build here, runs the checks, shows the diff,
+commits, and asks before pushing. One way only: sidecar to this repo.
 ## License
 
 © Anna Neiman. All rights reserved.
