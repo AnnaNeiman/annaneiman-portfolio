@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study sticky nav: three mobile options</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+body { background: var(--color-surface); padding: var(--space-8) var(--space-6) var(--space-16); }
+header.page { max-width: 760px; margin-bottom: var(--space-8); }
+header.page h1 { font: 800 28px/32px var(--font-display); margin: 0; }
+header.page p { color: var(--color-text-muted); margin-top: var(--space-2); }
+.opts { display: flex; gap: var(--space-10); align-items: flex-start; overflow-x: auto; padding-bottom: var(--space-4); }
+.opt { flex: 0 0 390px; }
+.opt h2 { font: 800 18px/24px var(--font-display); margin: 0 0 var(--space-1); }
+.opt .why { font-size: 14px; line-height: 20px; color: var(--color-text-muted); margin: 0 0 var(--space-3); max-width: 390px; }
+.opt ul.notes { margin: var(--space-3) 0 0; padding-left: 18px; font-size: 14px; line-height: 20px; color: var(--color-text); max-width: 390px; }
+.opt ul.notes li + li { margin-top: 6px; }
+
+/* the phone */
+.device { position: relative; width: 390px; height: 720px; overflow: hidden; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-bg); }
+.scroller { height: 100%; overflow-y: auto; overscroll-behavior: contain; position: relative; --bar: 0px; }
+@media (prefers-reduced-motion: no-preference) { .scroller { scroll-behavior: smooth; } }
+.scroller:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.sec { padding: var(--space-8) 24px var(--space-6); scroll-margin-top: calc(var(--bar) + 8px); }
+.sec .n { font: 700 14px/20px var(--font-display); color: var(--color-accent); }
+.sec h3 { font: 800 26px/32px var(--font-display); margin: 2px 0 var(--space-3); }
+.sec p { margin: 0 0 var(--space-3); font-size: 16px; line-height: 24px; }
+.sec .media { height: 200px; border-radius: 20px; background: var(--color-media); display: grid; place-items: center; color: var(--color-text-muted); font-size: 14px; }
+.intro { padding: var(--space-6) 24px 0; }
+.intro b { display: block; font: 800 20px/26px var(--font-display); }
+.intro span { color: var(--color-text-muted); font-size: 14px; }
+
+/* shared pieces */
+.prog { position: absolute; left: 0; right: 0; height: var(--border-strong); background: var(--color-rule-subtle); }
+.prog i { display: block; height: 100%; width: 0; background: var(--color-accent); }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* A: current-section bar */
+.barA { position: sticky; top: 0; z-index: 5; height: 56px; background: var(--color-bg); border-bottom: 1px solid var(--color-rule-subtle); }
+.barA button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 56px; padding: 0 24px; display: grid; grid-template-columns: auto 1fr auto 24px; column-gap: 8px; align-items: center; }
+.barA button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
+.barA .num { font: 500 14px/20px var(--font-text); color: var(--color-accent); }
+.barA .name { font: 700 14px/20px var(--font-text); }
+.barA .pos { font-size: 14px; color: var(--color-text-muted); }
+.barA .chev { width: 12px; height: 12px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px,-2px); justify-self: center; }
+.barA .prog { bottom: 0; }
+
+/* B: section strip */
+.barB { position: sticky; top: 0; z-index: 5; height: 48px; background: var(--color-bg); border-bottom: 1px solid var(--color-rule-subtle); }
+.barB ul { list-style: none; margin: 0; padding: 0 24px; display: flex; gap: 24px; height: 100%; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 24px; }
+.barB ul::-webkit-scrollbar { display: none; }
+.barB li { flex: none; scroll-snap-align: start; }
+.barB a { display: flex; align-items: center; height: 48px; padding-inline: 2px; font-size: 14px; color: var(--color-text-muted); text-decoration: none; position: relative; white-space: nowrap; }
+.barB a[aria-current=true] { color: var(--color-text); font-weight: 700; }
+.barB a[aria-current=true]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--color-accent); }
+.barB::after { content: ""; position: absolute; top: 0; right: 0; bottom: 1px; width: 28px; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-bg) 70%, transparent)); }
+.barB .prog { top: 0; }
+
+/* C: floating pill */
+.pill { position: absolute; right: 24px; bottom: 24px; z-index: 6; height: 44px; padding: 0 20px; border-radius: 22px; border: 0; background: var(--color-text); color: var(--color-bg); font: 700 14px/20px var(--font-display); cursor: pointer; }
+.pill:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; box-shadow: 0 0 0 2px var(--color-bg); }
+.progC { position: sticky; top: 0; z-index: 5; height: var(--border-strong); }
+.progC .prog { top: 0; }
+
+/* sheet */
+.scrim { position: absolute; inset: 0; z-index: 8; background: rgb(20 20 18 / .45); opacity: 0; pointer-events: none; transition: opacity var(--motion-duration-fast) linear; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; background: var(--color-bg); border-radius: 20px 20px 0 0; padding: 20px 24px 24px; transform: translateY(100%); visibility: hidden; transition: transform var(--motion-duration-base) var(--motion-easing-out), visibility 0s linear var(--motion-duration-base); }
+.device.open .scrim { opacity: 1; pointer-events: auto; }
+.device.open .sheet { transform: none; visibility: visible; transition: transform var(--motion-duration-base) var(--motion-easing-out); }
+@media (prefers-reduced-motion: reduce) { .scrim, .sheet { transition: none !important; } }
+.sheet header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.sheet h4 { font: 700 20px/24px var(--font-display); margin: 0; }
+.sheet header span { font-size: 14px; color: var(--color-text-muted); }
+.sheet .x { all: unset; box-sizing: border-box; width: 44px; height: 44px; border: var(--border-strong) solid var(--color-text); border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 26px; line-height: 1; }
+.sheet .x:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sheet ol { list-style: none; margin: 0; padding: 0; }
+.sheet li + li { border-top: 1px solid var(--color-rule-subtle); }
+.sheet li a { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; min-height: 52px; text-decoration: none; color: var(--color-text); position: relative; }
+.sheet li a span:first-child { font-size: 14px; color: var(--color-text-muted); }
+.sheet li a[aria-current=true] { font-weight: 700; }
+.sheet li a[aria-current=true] span:first-child { color: var(--color-accent); font-weight: 700; }
+.sheet li a[aria-current=true]::before { content: ""; position: absolute; left: -24px; top: 8px; bottom: 8px; width: 4px; background: var(--color-accent); border-radius: 0 2px 2px 0; }
+.sheet li a em { font-style: normal; font-size: 14px; font-weight: 400; color: var(--color-text-muted); }
+.legend { max-width: 760px; margin-top: var(--space-10); }
+.legend h2 { font: 800 18px/24px var(--font-display); margin: 0 0 var(--space-2); }
+.legend ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 20px; }
+.legend li + li { margin-top: 6px; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Case study sticky nav: three mobile options</h1>
+  <p>Each phone scrolls on its own. Scroll it, tap the nav, and tab through it with a keyboard. Sections match the case page rail: Context, Key decisions, Final design, After launch, Outcomes, Reflection. A and C open the same contents sheet.</p>
+</header>
+
+<div class="opts">
+  <section class="opt" data-kind="A">
+    <h2>A · Current-section bar</h2>
+    <p class="why">A pinned 56px bar names the section you are in and how far along you are. Tap it for the contents sheet.</p>
+    <div class="device"></div>
+    <ul class="notes">
+      <li>Answers "where am I?" without opening anything.</li>
+      <li>Gives up 56px of reading space and a view of the other sections until you open the sheet.</li>
+      <li>The whole bar is the button, so the target is 56px tall.</li>
+    </ul>
+  </section>
+  <section class="opt" data-kind="B">
+    <h2>B · Section strip</h2>
+    <p class="why">All six names in a strip. The current one is bold with an underline, and the next name peeks at the edge.</p>
+    <div class="device"></div>
+    <ul class="notes">
+      <li>Best for skimming and jumping, since the whole outline is visible.</li>
+      <li>Adds a second horizontal scroll on a page that already has the swimlane. Labels get cut off at the edge.</li>
+      <li>Each link is 48px tall.</li>
+    </ul>
+  </section>
+  <section class="opt" data-kind="C">
+    <h2>C · Floating Contents pill</h2>
+    <p class="why">No top bar. A 44px pill at bottom right shows your position and opens the sheet. A thin progress line sits at the top.</p>
+    <div class="device"></div>
+    <ul class="notes">
+      <li>Keeps the most reading space.</li>
+      <li>Covers a corner of the content, and orientation is only readable on the pill.</li>
+      <li>Sits in the thumb zone, which suits one-handed use.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="legend">
+  <h2>Shared behavior</h2>
+  <ul>
+    <li>The nav is a <code>nav</code> landmark labeled "On this page" with real links to section IDs. The current link has <code>aria-current="true"</code>, so color is never the only signal.</li>
+    <li><code>scroll-margin-top</code> on each section equals the bar height, so a focused or jumped-to heading is never covered (WCAG 2.4.11).</li>
+    <li>The sheet is a modal dialog: focus moves in on open, Tab stays inside, Escape closes, and focus returns to the button that opened it.</li>
+    <li>Position text ("3 of 6") sits in a polite live region, so it is announced when it changes. Motion is off under reduced-motion.</li>
+  </ul>
+</div>
+
+<script>
+const SECTIONS = [
+  ['01','Context','Context'],
+  ['02','Key decisions','Key decisions'],
+  ['03','Final design','Final design'],
+  ['04','After launch','After launch'],
+  ['05','Outcomes','Outcomes'],
+  ['06','Reflection','Reflection']
+];
+const LOREM = 'Lorem ipsum dolor sit amet consectetur. Euismod maecenas at at facilisi senectus volutpat. Id turpis nisl gravida pellentesque interdum dui ornare vel dignissim.';
+
+function build(root) {
+  const kind = root.closest('.opt').dataset.kind;
+  const id = 'nav' + kind;
+  const BAR = kind === 'A' ? 56 : kind === 'B' ? 48 : 3;
+  root.innerHTML = '';
+  const sc = document.createElement('div');
+  sc.className = 'scroller'; sc.style.setProperty('--bar', BAR + 'px');
+  sc.tabIndex = 0; sc.setAttribute('role', 'region'); sc.setAttribute('aria-label', 'Case study preview, option ' + kind);
+  root.appendChild(sc);
+
+  let barHTML = '';
+  if (kind === 'A') barHTML = `<div class="barA"><button type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}-sheet"><span class="num"></span><span class="name"></span><span class="pos" aria-live="polite"></span><span class="chev" aria-hidden="true"></span></button><div class="prog" aria-hidden="true"><i></i></div></div>`;
+  if (kind === 'B') barHTML = `<nav class="barB" aria-label="On this page"><div class="prog" aria-hidden="true"><i></i></div><ul>${SECTIONS.map((s,i)=>`<li><a href="#${id}-s${i}">${s[1]}</a></li>`).join('')}</ul></nav>`;
+  if (kind === 'C') barHTML = `<div class="progC" aria-hidden="true"><div class="prog"><i></i></div></div>`;
+
+  sc.insertAdjacentHTML('beforeend', barHTML + `<div class="intro"><b>Spectrum App Store</b><span>Case study preview · approx 8 min read</span></div>` +
+    SECTIONS.map((s,i)=>`<section class="sec" id="${id}-s${i}" aria-labelledby="${id}-h${i}"><div class="n">${s[0]}</div><h3 id="${id}-h${i}">${s[2]}</h3><p>${LOREM}</p><p>${LOREM}</p><div class="media" role="img" aria-label="Placeholder image">Placeholder</div></section>`).join('') +
+    `<div style="height:120px"></div>`);
+
+  let pill, pos;
+  if (kind !== 'B') {
+    if (kind === 'C') { root.insertAdjacentHTML('beforeend', `<button class="pill" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}-sheet"><span class="pilltxt"></span></button><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" aria-live="polite" id="${id}-live"></span>`); }
+    root.insertAdjacentHTML('beforeend', `<div class="scrim"></div><div class="sheet" id="${id}-sheet" role="dialog" aria-modal="true" aria-labelledby="${id}-st" tabindex="-1"><header><div><h4 id="${id}-st">On this page</h4><span>Approx 8 min read</span></div><button class="x" type="button" aria-label="Close contents">&times;</button></header><nav aria-label="On this page"><ol>${SECTIONS.map((s,i)=>`<li><a href="#${id}-s${i}"><span>${s[0]}</span><span>${s[1]}</span><em></em></a></li>`).join('')}</ol></nav></div>`);
+  }
+  const opener = kind === 'A' ? root.querySelector('.barA button') : kind === 'C' ? root.querySelector('.pill') : null;
+  const sheet = root.querySelector('.sheet'), closeBtn = root.querySelector('.x');
+  const secs = [...sc.querySelectorAll('.sec')];
+  const fill = root.querySelector('.prog i');
+  const links = [...root.querySelectorAll('nav a')];
+  let current = -1;
+
+  function jump(i) { sc.scrollTo({ top: secs[i].offsetTop - BAR, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  function update() {
+    const max = sc.scrollHeight - sc.clientHeight;
+    fill.style.width = (max > 0 ? (sc.scrollTop / max) * 100 : 0) + '%';
+    let c = 0; secs.forEach((s,i) => { if (s.offsetTop - BAR - 24 <= sc.scrollTop) c = i; });
+    if (sc.scrollTop >= max - 4) c = secs.length - 1;
+    if (c === current) return; current = c;
+    links.forEach(a => { const i = +a.getAttribute('href').split('-s')[1]; if (i === c) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    root.querySelectorAll('.sheet li a em').forEach((e,i)=> e.textContent = i === c ? 'Current' : '');
+    if (kind === 'A') { root.querySelector('.num').textContent = SECTIONS[c][0]; root.querySelector('.name').textContent = SECTIONS[c][1]; root.querySelector('.pos').textContent = (c+1) + ' of 6'; opener.setAttribute('aria-label', 'Contents. ' + SECTIONS[c][1] + ', ' + (c+1) + ' of 6'); }
+    if (kind === 'C') { root.querySelector('.pilltxt').textContent = 'Contents · ' + (c+1) + '/6'; root.querySelector('#'+id+'-live').textContent = 'Section ' + (c+1) + ' of 6, ' + SECTIONS[c][1]; }
+    if (kind === 'B') { const a = root.querySelector('.barB a[aria-current=true]'); const ul = root.querySelector('.barB ul'); if (a) ul.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: 'smooth' }); }
+  }
+  sc.addEventListener('scroll', update, { passive: true });
+  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); const i = +a.getAttribute('href').split('-s')[1]; if (a.closest('.sheet')) closeSheet(false); jump(i); }));
+
+  function openSheet() { root.classList.add('open'); opener.setAttribute('aria-expanded','true'); sc.inert = true; if (kind==='C') opener.inert = true; closeBtn.focus(); }
+  function closeSheet(restore = true) { root.classList.remove('open'); opener.setAttribute('aria-expanded','false'); sc.inert = false; if (kind==='C') opener.inert = false; if (restore) opener.focus(); }
+  if (opener) {
+    opener.addEventListener('click', openSheet);
+    closeBtn.addEventListener('click', () => closeSheet());
+    root.querySelector('.scrim').addEventListener('click', () => closeSheet());
+    sheet.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
+      if (e.key === 'Tab') { const f = [...sheet.querySelectorAll('button, a')]; const first = f[0], last = f[f.length-1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+    });
+  }
+  // start mid-page so the sticky state is visible
+  sc.scrollTop = secs[2].offsetTop - BAR; update();
+}
+document.querySelectorAll('.opt .device').forEach(build);
+</script>
+</body>
+</html>

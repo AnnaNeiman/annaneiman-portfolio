@@ -1,0 +1,366 @@
+/* Components. Hand-written. Reads only from tokens.css and builds on base.css.
+   Naming: .c-block, .c-block__part, .c-block--variant. State demos use [data-state] so the
+   components page can show hover and focus without a pointer. */
+
+/* ---------- Skip link ---------- */
+.c-skip { position: absolute; left: var(--layout-gutter); top: var(--space-2); z-index: 10; padding: var(--space-2) var(--space-4);
+  background: var(--color-text); color: var(--color-bg); transform: translateY(-200%); }
+.c-skip:focus { transform: none; }
+
+/* ---------- Buttons ----------
+   Pill, 12 / 20 padding, 15 / 20 Medium text. Default is an ink outline. */
+.c-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5); border: var(--border-hairline) solid var(--color-text);
+  border-radius: var(--radius-pill); background: transparent; color: var(--color-text);
+  font: var(--type-button-weight) var(--type-button-size) / var(--type-button-line) var(--type-button-family); letter-spacing: var(--type-button-track);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--motion-duration-fast) linear, color var(--motion-duration-fast) linear, border-color var(--motion-duration-fast) linear; }
+.c-button:hover, .c-button[data-state=hover] { border-color: var(--color-hover); color: var(--color-hover); text-decoration: none; }
+.c-button:active, .c-button[data-state=active] { transform: translateY(1px); }
+.c-button--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-band-text); }
+/* A pine-filled button is a dark surface, so it hovers pine tint like the pine card */
+.c-button--primary:hover, .c-button--primary[data-state=hover] { background: var(--color-band-hover); border-color: var(--color-band-hover); color: var(--color-text); }
+/* Pine outline, for a read button on a paper card */
+.c-button--accent { border-color: var(--color-accent); color: var(--color-accent); }
+/* Pine outline is already pine, so hover fills it */
+.c-button--accent:hover, .c-button--accent[data-state=hover] { background: var(--color-hover); border-color: var(--color-hover); color: var(--color-band-text); }
+/* Stucco outline, for a read button on the pine card */
+.c-button--on-band { border-color: var(--color-band-text); color: var(--color-band-text); }
+.c-button--on-band:hover, .c-button--on-band[data-state=hover] { background: var(--color-band-hover); border-color: var(--color-band-hover); color: var(--color-band-bg); }
+[data-state=focus] { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+
+/* ---------- Text link with an arrowless "read more" ---------- */
+.c-link { font-weight: var(--font-weight-semibold); }
+.c-link:hover, .c-link[data-state=hover] { color: var(--color-hover); text-decoration-thickness: var(--border-strong); }
+
+/* ---------- Header and nav ----------
+   Links centered, the A|N mark sits in the middle of the list. 24 above and below a 20 line = 68 (Figma). */
+.c-header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-6); }
+/* The nav is always open now, so the old Menu button is never shown */
+.c-nav__list { display: flex; align-items: center; gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
+.c-nav__list a { display: inline-flex; align-items: center; padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); text-decoration: none;
+  font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-label-line) var(--type-body-sm-family); letter-spacing: 0; }
+.c-nav__list a:hover, .c-nav__list a[data-state=hover] { text-decoration: underline; }
+.c-nav__list a[aria-current=page] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: var(--border-strong); }
+/* The list items would take the 28px body line height, which made the header 76 tall. Figma is 68: 24 + 20 + 24. */
+.c-nav__list li { display: flex; align-items: center; line-height: var(--type-label-line); }
+.c-nav { display: flex; align-items: center; line-height: var(--type-label-line); }
+/* Small screens: no mark. The four links sit together in the middle with a fixed gap, 32 (20 under 360), so they never drift apart. */
+@media (max-width: 767.98px) {
+  .c-nav { flex: 1; }
+  .c-nav__list { flex: 1; justify-content: center; gap: var(--space-8); }
+}
+@media (max-width: 359.98px) { .c-nav__list { gap: var(--space-5); } }
+@media (min-width: 768px) {
+  .c-header .container { justify-content: center; }
+}
+/* Sticky header (optional): pinned to the top, a hairline shows once the page has scrolled.
+   Add .c-header--sticky to the header. Anchors stop below it. */
+.c-header--sticky { position: sticky; top: 0; z-index: 20; border-bottom: var(--border-hairline) solid transparent;
+  background: var(--color-bg);
+  transition: border-color var(--motion-duration-fast) linear; }
+.c-header--sticky[data-stuck] { border-bottom-color: var(--color-border); }
+html:has(.c-header--sticky) { scroll-padding-top: var(--space-24); }
+/* ---------- Tape measure ----------
+   Ticks every 12px, long ticks every 48px, a pine inch mark every 96px (one CSS inch).
+   --out is how far it's pulled out (0 to 100%). --at is the hover reading position. */
+.c-tape { position: relative; height: var(--space-12); margin-top: var(--space-6); cursor: crosshair; touch-action: none; }
+.c-tape__ticks { position: absolute; inset: auto 0 0 0; height: 22px; border-bottom: var(--border-hairline) solid var(--color-rule);
+  /* The pine inch mark is the top layer so an ink tick never shows through it. The ticks stop one step short of the end, so the hook has clear line to sit on. */
+  background:
+    repeating-linear-gradient(90deg, var(--color-accent) 0 2px, transparent 2px 96px) bottom left / calc(100% - var(--space-3)) 22px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-rule) 0 1px, transparent 1px 48px) bottom left / calc(100% - var(--space-3)) 13px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-rule) 0 1px, transparent 1px 12px) bottom left / calc(100% - var(--space-3)) 8px no-repeat;
+  clip-path: inset(0 calc(100% - var(--out, 100%) + 2px) 0 0); }
+.c-tape__hook { position: absolute; bottom: calc(var(--border-strong) * -1); left: calc(var(--out, 100%) + var(--tug, 0px) - var(--border-tab) + var(--border-strong)); width: var(--border-tab); height: var(--space-7);
+  background: var(--color-rule); border-radius: calc(var(--radius-sm) / 2) calc(var(--radius-sm) / 2) 0 0; }
+.c-tape__pin { position: absolute; bottom: 0; left: var(--at, 0px); width: 1px; height: 28px; background: var(--color-hover); opacity: 0; transition: opacity var(--motion-duration-fast) linear; }
+.c-tape__read { position: absolute; bottom: 32px; left: var(--at, 0px); transform: translateX(-50%); white-space: nowrap; color: var(--color-accent);
+  font: var(--type-label-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-label-family); opacity: 0; transition: opacity var(--motion-duration-fast) linear; }
+.c-tape.is-reading .c-tape__pin, .c-tape.is-reading .c-tape__read { opacity: 1; }
+
+/* ---------- Section heading ---------- */
+.c-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4);
+  padding-bottom: var(--space-4); border-bottom: var(--border-hairline) solid var(--color-rule); margin-bottom: var(--space-8); }
+
+/* ---------- Lens tabs ---------- */
+.c-lens { row-gap: var(--space-6); }
+.c-lens__panels { grid-column: 1 / -1; display: grid; }
+@media (min-width: 1024px) {
+  .c-lens__panels { grid-column: 7 / -1; }
+}
+.c-tabs { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 0; row-gap: var(--space-2);
+  border-bottom: var(--border-hairline) solid var(--color-rule-tab); }
+/* The rail is a 1px line at 24% ink under the tabs. The selected tab's underline is 4px pine (border.tab) and sits on top of it. Tabs 28 + rail 1 = 29 (Figma). */
+.c-tabs__tab { padding: 0 var(--space-2) calc(var(--space-2) - var(--border-tab)); border: 0; border-bottom: var(--border-tab) solid transparent;
+  background: none; color: var(--color-text); cursor: pointer;
+  font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line) var(--type-label-family); letter-spacing: var(--type-label-track); }
+.c-tabs__tab:first-child { padding-inline: var(--space-2); }
+@media (min-width: 480px) { .c-tabs__tab { padding-inline: var(--space-4); } .c-tabs__tab:first-child { padding-inline: var(--space-2); } }
+@media (min-width: 768px) { .c-tabs { column-gap: var(--space-4); } }
+.c-tabs__tab:hover, .c-tabs__tab[data-state=hover] { color: var(--color-hover); }
+.c-tabs__tab[aria-selected=true] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+/* All panels share one grid cell, so the area is as tall as the longest bio and nothing below jumps when you switch. */
+.c-tabs__panel { grid-area: 1 / 1; max-width: 50ch; }
+.c-tabs__panel[data-inactive] { visibility: hidden; }
+/* Sliding indicator and bio cross-fade (2026-12-02) */
+.c-tabs.has-indicator { position: relative; }
+.c-tabs.has-indicator .c-tabs__tab[aria-selected=true] { border-bottom-color: transparent; }
+.c-tabs__indicator { position: absolute; left: 0; top: 0; height: var(--border-tab); width: var(--w, 0); background: var(--color-accent); pointer-events: none;
+  transform: translate(var(--x, 0), calc(var(--y, 0px) - var(--border-tab)));
+  transition: transform var(--motion-duration-tab) var(--motion-easing-out), width var(--motion-duration-tab) var(--motion-easing-out); }
+.c-tabs__panel { transition: opacity var(--motion-duration-base) linear calc(var(--motion-duration-fast) * .8), transform var(--motion-duration-tab) var(--motion-easing-out) calc(var(--motion-duration-fast) * .8); }
+.c-tabs__panel[data-inactive] { opacity: 0; transform: translateY(var(--space-1)); transition: opacity var(--motion-duration-fast) linear, transform var(--motion-duration-fast) linear, visibility 0s linear var(--motion-duration-fast); }
+@media (prefers-reduced-motion: reduce) {
+  .c-tabs__indicator, .c-tabs__panel, .c-tabs__panel[data-inactive] { transition: none; transform: none; }
+}
+
+
+/* ---------- Glance and stats (on a band card) ---------- */
+.c-glance { margin-top: var(--space-10); padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--color-band-rule);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+@media (min-width: 1024px) { .c-glance { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.c-glance dt { color: var(--color-band-text-muted); }
+.c-stats { margin-top: var(--space-10); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+@media (min-width: 1024px) { .c-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- Stat with tape ---------- */
+.c-stat__label { margin-top: var(--space-1); max-width: 18ch; }
+.c-stat__tape { position: relative; height: var(--space-4); margin-top: var(--space-3); border-bottom: var(--border-hairline) solid rgb(243 241 236 / .5);
+  background: repeating-linear-gradient(90deg, rgb(243 241 236 / .5) 0 1px, transparent 1px 8px) bottom / 100% 6px no-repeat; }
+.c-stat__fill { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: var(--color-band-stat);
+  transition: width var(--motion-duration-stat) var(--motion-easing-out); }
+.c-stat__fill::after { content: ""; position: absolute; right: -2px; bottom: 0; width: 3px; height: 12px; background: var(--color-band-stat); border-radius: 1px 1px 0 0; }
+.is-shown .c-stat__fill, .c-stat__tape.is-shown .c-stat__fill { width: var(--value); }
+
+/* ---------- Ledger ---------- */
+.c-ledger__row { display: grid; grid-template-columns: 1fr; gap: var(--space-1); align-items: baseline;
+  padding-block: var(--space-4); border-top: var(--border-hairline) solid var(--color-rule); }
+.c-ledger__row:last-child { border-bottom: var(--border-hairline) solid var(--color-rule); }
+@media (min-width: 768px) { .c-ledger__row { grid-template-columns: minmax(200px, 4fr) 8fr; gap: var(--space-8); } }
+.c-ledger__num { white-space: nowrap; }
+.c-ledger__unit { margin-left: var(--space-2); color: var(--color-text-muted); font: var(--type-body-weight) var(--type-body-size) / 1 var(--type-body-family); letter-spacing: 0; }
+.c-ledger__what { max-width: 48ch; }
+.c-ledger__aside { color: var(--color-text-muted); }
+
+/* ---------- Pencil underline ---------- */
+.c-pencil { position: relative; white-space: nowrap; }
+.c-pencil svg { position: absolute; left: -3%; bottom: -.3em; width: 108%; height: .4em; overflow: visible; clip-path: inset(0 100% 0 0); }
+.c-pencil path { fill: var(--color-accent-warm); }
+.c-pencil.is-shown svg { animation: c-pencil-draw var(--motion-duration-draw) var(--motion-easing-standard) forwards; }
+@keyframes c-pencil-draw { to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- Figure and caption ---------- */
+.c-figure__media { background: var(--color-surface); }
+.c-figure__placeholder { display: grid; place-items: center; aspect-ratio: var(--ratio, 4 / 3); padding: var(--space-4); text-align: center; color: var(--color-text-muted); }
+.c-figure__caption { margin-top: var(--space-3); padding-top: var(--space-2); border-top: var(--border-hairline) solid var(--color-rule); max-width: 62ch; color: var(--color-text-muted); }
+.c-figure__caption b { color: var(--color-text); font-weight: var(--font-weight-semibold); margin-right: var(--space-2); }
+
+/* ---------- About ---------- */
+.c-about { row-gap: var(--space-10); }
+.c-about__text { grid-column: 1 / -1; }
+.c-about__photo { grid-column: 1 / -1; }
+/* Who I am on the left, the books on the right */
+@media (min-width: 1024px) { .c-about__text { grid-column: 1 / span 5; } .c-about__photo { grid-column: 7 / -1; } }
+.c-about__text > * + * { margin-top: var(--space-4); }
+.c-facts { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: var(--space-8) var(--space-12); margin-top: var(--space-10) !important; }
+.c-facts dt { color: var(--color-text-muted); }
+@media (max-width: 767.98px) { .c-facts { grid-template-columns: 1fr; gap: var(--space-4); } }
+
+/* ---------- Bookshelf: spines are tabs, the selected book slides up off the shelf ---------- */
+.c-shelf__hint { margin-top: var(--space-2); }
+.c-shelf__row { display: flex; align-items: flex-end; gap: var(--space-1); margin-top: var(--space-6); padding-inline: var(--space-2); min-height: 304px;
+  border-bottom: var(--space-2) solid var(--color-text); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+.c-shelf__spine { flex: 0 0 var(--space-12); height: var(--h); padding: var(--space-3) 0; border: 0; border-radius: 0 0 var(--radius-sm) var(--radius-sm); cursor: pointer;
+  background: var(--bg); color: var(--fg); writing-mode: vertical-rl; transform: rotate(180deg) translateY(0); text-align: start;
+  font: var(--type-h4-weight) var(--type-caption-size) / 1 var(--type-h4-family); letter-spacing: .01em;
+  transition: transform var(--motion-duration-base) var(--motion-easing-out); }
+.c-shelf__spine[aria-selected=true] { transform: rotate(180deg) translateY(var(--space-4)); }
+.c-shelf__spine:hover { transform: rotate(180deg) translateY(var(--space-2)); }
+.c-shelf__spine[aria-selected=true]:hover { transform: rotate(180deg) translateY(var(--space-4)); }
+.c-shelf__spine:focus-visible { outline-offset: 2px; }
+.c-shelf__panels { display: grid; margin-top: var(--space-6); }
+.c-shelf__panel > * + * { margin-top: var(--space-2); }
+@media (min-width: 1024px) {
+  .c-shelf { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto auto; align-content: end; column-gap: var(--space-10); }
+  .c-shelf__row { grid-column: 1; grid-row: 1 / span 3; margin-top: 0; align-self: end; }
+  .c-shelf > .c-kicker { grid-column: 2; grid-row: 1; }
+  /* The hint sits right under the shelf it talks about */
+  .c-shelf > .c-shelf__hint { grid-column: 1; grid-row: 4; padding-inline: var(--space-2); }
+  .c-shelf__panels { grid-column: 2; grid-row: 3; margin-top: var(--space-10); padding-bottom: var(--space-2); }
+}
+@media (prefers-reduced-motion: reduce) { .c-shelf__spine, .c-shelf__spine:hover, .c-shelf__spine[aria-selected=true] { transition: none; } }
+/* ---------- Footer ---------- */
+.c-footer { padding-block: var(--space-16) var(--space-12); border-top: var(--border-hairline) solid var(--color-rule); }
+.c-footer__grid { row-gap: var(--space-8); }
+.c-footer__contact { grid-column: 1 / -1; }
+@media (min-width: 1024px) { .c-footer__contact { grid-column: 1 / span 7; } }
+.c-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.c-footer__links a { display: inline-flex; align-items: center; min-height: var(--space-6); }
+
+/* ---------- Kicker ---------- */
+.c-kicker { margin: 0; color: var(--color-text-muted); }
+.c-kicker__sep { margin-inline: var(--space-2); }
+.c-button .c-kicker__sep { margin-inline: 0; }
+/* ---------- Card ----------
+   32 padding, 20 between parts, 20 radius, a hairline instead of a shadow (Figma, 2026-12-03).
+   --card-gap can be set on one card. The hero card uses 24. */
+.c-card { position: relative; display: flex; flex-direction: column; gap: var(--card-gap, var(--size-card-gap)); padding: var(--size-card-pad);
+  border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-xl); background: var(--color-surface-raised);
+  color: var(--color-text); text-decoration: none; }
+.c-card { container-type: inline-size; }
+.c-card :is(.t-h1, .t-h2, .t-h3) { max-width: none; }
+.c-card--band { border-color: transparent; background: var(--color-band-bg); color: var(--color-band-text); }
+.c-card--band .c-kicker { color: var(--color-band-text-muted); }
+.c-card--hero { --card-gap: var(--space-6); justify-content: space-between; }
+.c-card__body { display: flex; flex-direction: column; gap: var(--card-gap, var(--size-card-gap)); }
+.c-card--hero .c-lens { display: flex; flex-direction: column; gap: var(--space-4); }
+.c-card--hero .c-tabs { margin-top: 0; }
+.c-card--hero .c-lens__panels { margin-top: 0; }
+.c-card--hero .c-tabs__panel { max-width: none; }
+.c-card--hero .c-button { align-self: flex-end; }
+.c-card--strip { gap: 0; }
+a.c-card:hover, a.c-card:focus-visible { color: inherit; box-shadow: 0 0 0 var(--border-strong) var(--color-hover); }
+a.c-card--band:hover, a.c-card--band:focus-visible { color: var(--color-band-text); box-shadow: 0 0 0 var(--border-strong) var(--color-band-hover); }
+a.c-card:hover .c-card__title { color: var(--color-hover); }
+a.c-card--band:hover .c-card__title { color: var(--color-band-hover); }
+/* The read button is part of the card link, so it takes the same hover and focus look as the card */
+a.c-card:hover .c-button, a.c-card:focus-visible .c-button { background: var(--color-hover); border-color: var(--color-hover); color: var(--color-band-text); }
+a.c-card--band:hover .c-button, a.c-card--band:focus-visible .c-button { background: var(--color-band-hover); border-color: var(--color-band-hover); color: var(--color-band-bg); }
+.c-card__title { transition: color var(--motion-duration-fast) linear; }
+/* The image frame has a fixed height (--size-media-h: 220 on phones, 280 from 768, 360 from 1440), so the cards grow with it */
+.c-card__media { flex: 0 0 auto; display: grid; place-items: center; height: var(--size-media-h); border-radius: var(--radius-lg);
+  background: var(--color-surface); color: var(--color-text-muted); overflow: hidden; }
+.c-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.c-card--band .c-card__media { background: color-mix(in srgb, var(--color-band-text-muted) 25%, transparent); color: var(--color-band-text-muted); }
+/* ---------- Metrics: big number over a short label. The last item can be a button. ---------- */
+.c-metrics { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6); }
+.c-metric { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.c-metric__value { margin: 0; }
+/* A label never grows past 152px, so the row below always knows how much room three items need */
+.c-metric__label { margin: 0; max-width: calc(var(--space-32) + var(--space-6)); }
+.c-card--band .c-metric__value { color: var(--color-band-stat); }
+/* One row (stats spread, button at the end) from 500 inside the card. The widest it can need is 2 stats of 152 + the 130 button + two 24 gaps = 482. Narrower than 500 the stats sit in two columns and the button drops to its own line on the right, so the button is never alone on the left. */
+/* ---------- Counts: three numbers across, rules between them ---------- */
+.c-counts { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: var(--space-6); }
+.c-count { display: flex; flex-direction: column; gap: var(--space-2); padding-block: var(--space-6); }
+.c-count + .c-count { border-top: var(--border-hairline) solid var(--color-rule); }
+.c-count:first-child { padding-top: 0; }
+.c-count:last-child { padding-bottom: 0; }
+.c-count__number, .c-count__text { margin: 0; }
+/* The counts sit in three columns when their card is wide enough, whatever the screen is */
+@container (min-width: 440px) {
+  .c-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .c-count { padding: 0 var(--space-4); }
+  .c-count:first-child { padding-left: 0; }
+  .c-count:last-child { padding-right: var(--space-4); }
+  .c-count + .c-count { border-top: 0; border-left: var(--border-hairline) solid var(--color-rule); }
+}
+@container (min-width: 640px) {
+  .c-count { padding-inline: var(--space-8); }
+  .c-count:first-child { padding-left: 0; }
+  .c-count:last-child { padding-right: var(--space-8); }
+}
+/* ---------- Home grid: hero beside the lead case, two cases, then the strip ---------- */
+.c-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-column-gap); }
+.c-section { margin-top: var(--layout-section-gap); }
+.c-home__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-column-gap); }
+@media (min-width: 1024px) {
+  .c-home__row--lead { grid-template-columns: 5fr 7fr; }
+  .c-home__row--cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c-home__row--counts { grid-template-columns: minmax(0, 1fr); }
+}
+/* ---------- Reduced motion: every end state at once ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .c-pencil svg { clip-path: none; }
+  .c-stat__fill { width: var(--value); }
+}
+
+/* ---------- Draft marker, build only ---------- */
+.c-draft { color: var(--color-accent-warm); font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-family); }
+
+/* ---------- About me (Figma home frames, final 2026-12-09) ----------
+   Stacked up to 1439: kicker, heading, ruler, paragraph, then the four beats.
+   1440 and up: intro and paragraph on the left (5 of 12), beats on the right (7 of 12), 48 apart. */
+.c-me { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.c-me__intro { display: grid; gap: var(--space-8); align-content: start; }
+.c-me__body { display: grid; align-content: start; }
+.c-me__head { display: grid; gap: var(--space-5); }
+.c-me__head h2 { max-width: none; }
+.c-me__head .c-tape { margin-top: 0; height: var(--space-4); width: 85%; max-width: 578px; }
+.c-me__head .c-tape__ticks { height: 16px; }
+.c-me__text { max-width: 640px; }
+.c-beats { margin: 0; padding: 0; list-style: none; }
+.c-beat { display: grid; grid-template-columns: var(--space-10) minmax(0, 1fr); column-gap: var(--space-4); row-gap: var(--space-2); padding-block: var(--space-6); }
+.c-beat + .c-beat { border-top: var(--border-hairline) solid var(--color-rule); }
+.c-beat__n { color: var(--color-accent); font-variant-numeric: lining-nums tabular-nums; }
+.c-beat__title, .c-beat__text { grid-column: 2; margin: 0; }
+.c-beat__title { max-width: none; }
+@media (min-width: 768px) {
+  .c-beat { grid-template-columns: var(--space-12) 244px minmax(0, 1fr); column-gap: var(--space-6); }
+  .c-beat__text { grid-column: 3; }
+}
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  .c-me__text { max-width: none; }
+}
+@media (min-width: 1440px) {
+  .c-me { grid-template-columns: 5fr 7fr; column-gap: var(--space-12); align-items: start; }
+  .c-me__head h2 { max-width: 560px; }
+  .c-beat:first-child { padding-top: 0; }
+}
+/* ---------- What I'm learning from (Figma home frames, final 2026-12-09) ----------
+   Below 768: kicker, shelf, hint, then the book, stacked.
+   768 to 1023: kicker above a row with the book on the left and the shelf on the right.
+   1024 and up: kicker above a row with the shelf on the left and the book on the right. Rows are 48 apart and centered. */
+.c-learning .c-shelf { display: block; }
+.c-learning .c-shelf__stand { display: grid; gap: var(--space-2); width: fit-content; padding-top: var(--space-5); }
+.c-learning .c-shelf__row { margin-top: 0; padding-block: var(--space-1); }
+.c-learning .c-shelf__stand > .c-shelf__hint { margin-top: 0; padding-inline: 0; }
+.c-learning .c-shelf__panels { margin-top: 0; padding-top: var(--space-5); padding-bottom: 0; }
+.c-learning .c-shelf__body { display: grid; }
+@media (min-width: 768px) {
+  .c-learning .c-shelf__body { display: flex; align-items: center; gap: var(--space-12); }
+  .c-learning .c-shelf__panels { flex: 1 1 0; min-width: 0; }
+  .c-learning .c-shelf__stand { flex: 0 0 auto; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) { .c-learning .c-shelf__panels { order: -1; } }
+@media (min-width: 1024px) {
+  .c-learning .c-shelf { display: block; grid-template-columns: none; }
+  .c-learning .c-shelf > .c-kicker, .c-learning .c-shelf__row, .c-learning .c-shelf__panels { grid-column: auto; grid-row: auto; }
+}
+/* Hero card: 20 between the body and the resume button (final XS frame) */
+.c-card--hero { --card-gap: var(--space-5); }
+
+/* ---------- 1:1 pass against Anna | Full Portfolio Build, 2026-12-11 ---------- */
+/* Header: 16 above and below a 48px nav item, 80 total (Figma Header, 2026-12-12). */
+.c-header .container { padding-block: var(--space-4); }
+.c-nav__list li { line-height: var(--type-body-sm-line); }
+.c-nav__list a { padding-block: var(--space-3); margin-block: 0; line-height: var(--type-body-sm-line); }
+/* Kicker separators: one space each side, as in the Figma text. */
+.c-kicker__sep { margin-inline: var(--space-1); }
+/* Primary button has no stroke in Figma, so it is 44 tall. */
+.c-button--primary { border-width: 0; padding-block: var(--space-3); }
+/* Lead case card: no stroke, so its padding is exactly 24 or 32. */
+.c-card--band { border-width: 0; }
+/* Hero card: 24 inside the body, 20 before the button on phones, space-between from 768. */
+.c-card--hero .c-card__body { gap: var(--space-6); }
+@media (min-width: 768px) { .c-card--hero { --card-gap: 0; } }
+/* Metrics: no minimum gap, space-between, and the items keep their width (Figma wrap with auto spacing). */
+.c-metrics { column-gap: 0; row-gap: var(--space-6); }
+.c-metric { flex: 0 0 auto; }
+/* About me: intro column is the hero card's width, 48 to the beats. Ruler widths per frame. */
+@media (min-width: 1440px) {
+  .c-me { grid-template-columns: calc((100% - var(--layout-column-gap)) * 5 / 12) minmax(0, 1fr); }
+}
+.c-me__head .c-tape { width: 85%; max-width: none; }
+@media (min-width: 768px) { .c-me__head .c-tape { width: 578px; } }
+@media (min-width: 1440px) { .c-me__head .c-tape { width: 386px; } }
+@media (min-width: 1920px) { .c-me__head .c-tape { width: 482px; } }
+/* Bookshelf: shelf is 296 tall (tallest book 280, 4 above and below, 8 rule). */
+.c-learning .c-shelf__row { min-height: 296px; }
+.c-learning .c-shelf__panels, .c-learning .c-tabs__panel { max-width: none; }
+/* Ruler under "I measure twice, ship once.": room above it so the hover reading clears the heading (Anna, 2026-12-11).
+   The reading sits just above the 16px ticks, and the ruler gets 24 more space on top. */
+.c-me__head .c-tape { margin-top: var(--space-6); }
+.c-me__head .c-tape__read { bottom: 22px; }
+.c-me__head .c-tape__pin { height: 20px; }

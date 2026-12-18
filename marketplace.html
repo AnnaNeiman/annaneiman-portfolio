@@ -1,1032 +1,386 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      I co-led the Spectrum App Store so a team with no designer could run it: 6+ providers added, 0
-      design interventions | Anna Neiman, Senior Product Designer
-    </title>
-    <meta
-      name="description"
-      content="Co-led with a Senior Content Designer: how the Spectrum App Store went from concept to dev handoff in 2.5 weeks as a system a team with no designer could run, and added 6+ providers with 0 design interventions."
-    />
-    <meta
-      property="og:title"
-      content="Designed to be run by other people: 6+ providers added to the Spectrum App Store with 0 design interventions, by Anna Neiman"
-    />
-    <meta
-      property="og:description"
-      content="A streaming marketplace taken from concept to dev handoff in 2.5 weeks that kept growing without a designer touching every new provider."
-    />
-    <meta name="theme-color" content="#F6F3ED" />
-
-    <!-- Inline SVG favicon (data URI): zero asset, zero extra request, no 404. -->
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23F6F3ED'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Georgia,serif'%20font-size='22'%20font-weight='900'%20text-anchor='middle'%20fill='%232E1A0F'%3EA%3C/text%3E%3C/svg%3E"
-    />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Space+Mono&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Space+Mono&display=swap"
-    />
-
-    <!-- Canonical tokens + base (single source of truth), then this page's component CSS. -->
-    <link rel="stylesheet" href="assets/styles.css" />
-    <link rel="stylesheet" href="assets/case-study.css" />
-  </head>
-  <body class="mp">
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="progress" id="progress" aria-hidden="true"></div>
-
-    <header class="topbar">
-      <a class="back" href="index.html#work">← Back to work</a>
-      <nav aria-label="Primary">
-        <a href="index.html#hero">Home</a>
-        <a href="index.html#work" aria-current="page">Work</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </header>
-
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="cs-title">
-      <div class="wrap">
-        <div class="hero-head">
-          <div class="hero-meta">
-            <span class="chip">Senior Product Designer, co-led</span>
-            <span class="chip">0 to 1</span>
-            <span class="chip">2.5 weeks to dev handoff, 2025</span>
-          </div>
-          <h1 id="cs-title">
-            I co-led the Spectrum App Store so a team with no designer could run it: 6+ providers
-            added, 0 design interventions.
-          </h1>
-          <p class="hook">
-            The Spectrum App Store went from approved concept to dev handoff in 2.5 weeks, ahead of
-            the CEO's July 2025 shareholder update. Midway, the business decided no one would be
-            staffed to maintain it. My content design partner, a Senior Content Designer, and I
-            owned every decision from concept to handoff, and we rebuilt the concept as a system a
-            team with no designer could operate. After launch, 6+ providers joined with 0 design
-            interventions.
-          </p>
-        </div>
-        <div class="hero-figure">
-          <div
-            class="imgslot r-32-15"
-            role="img"
-            data-asset="hero-marketplace-home.png"
-            aria-label="The Spectrum App Store home with its hero and first swimlanes."
-          >
-            <span class="mp-chrome" aria-hidden="true"></span>
-          </div>
-          <!-- [confirm: partner key art in this screenshot (the Peacemaker example) needs partner clearance before public use; NEEDS-DECISIONS #15.] -->
-          <div class="result-badge">
-            <div class="stat">
-              <span class="num" data-count="6" data-prefix="" data-suffix="+">6+</span
-              ><span class="lab">Providers added after launch, 0 design interventions</span>
-            </div>
-            <div class="stat">
-              <span class="num" data-count="37" data-prefix="+" data-suffix="%">+37%</span
-              ><span class="lab">A la carte upgrades</span>
-            </div>
-            <div class="stat">
-              <span class="num" data-count="18" data-prefix="+" data-suffix="%">+18%</span
-              ><span class="lab">TV-plan upgrades</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BODY GRID ============ -->
-    <div class="body-grid">
-      <!-- RAIL (source order: aside before main) -->
-      <aside class="rail" aria-label="Case summary and navigation">
-        <div class="summary-card">
-          <h2>At a glance</h2>
-          <div class="sfield">
-            <span class="k">Problem</span
-            ><span class="v"
-              >Most customers never discovered the streaming apps in their TV plan.</span
-            >
-          </div>
-          <div class="sfield">
-            <span class="k">Constraint</span
-            ><span class="v"
-              >2.5 weeks to dev handoff, against the 10 we asked for. Midway, no one was staffed to
-              maintain the page.</span
-            >
-          </div>
-          <div class="sfield">
-            <span class="k">Role</span
-            ><span class="v"
-              >The only product designer, co-leading with a Senior Content Designer.</span
-            >
-          </div>
-          <div class="sfield">
-            <span class="k">Team</span
-            ><span class="v"
-              >Two co-leads, our design lead, product, engineering, and accessibility.</span
-            >
-          </div>
-          <div class="sfield">
-            <span class="k">Timeline</span
-            ><span class="v"
-              >About 6/10 to 6/27/2025 to dev handoff. Public launch October 9, 2025.</span
-            >
-          </div>
-          <div class="sfield">
-            <span class="k">Tools</span
-            ><span class="v">Figma, Kite Design System, Drupal, Jira, Confluence.</span>
-          </div>
-          <div class="sfield">
-            <span class="k">Outcomes</span
-            ><span class="v">Activation, upgrades, and click-through all rose.</span>
-          </div>
-        </div>
-
-        <nav class="spinenav" aria-label="Sections">
-          <h2>In this case</h2>
-          <ol>
-            <li><a href="#s-context" class="active">Context</a></li>
-            <li><a href="#s-decisions">Key decisions</a></li>
-            <li><a href="#s-final">Final design</a></li>
-            <li><a href="#s-after">After launch</a></li>
-            <li><a href="#s-outcomes">Outcomes</a></li>
-            <li><a href="#s-reflection">Reflection</a></li>
-            <li><a href="#s-howbuilt">How it was built</a></li>
-          </ol>
-          <p class="readtime">⏱ 7 min read</p>
-        </nav>
-      </aside>
-
-      <!-- STORY COLUMN -->
-      <main id="main" class="story">
-        <section class="sixty" aria-labelledby="sixty-k">
-          <p class="sixty-k" id="sixty-k">The 60-second version</p>
-          <p class="sixty-line">
-            The concept, the screens, <em>and the system that outlasted us.</em>
-          </p>
-          <ol class="sixty-steps">
-            <li>
-              <span class="sn" aria-hidden="true">1</span>
-              <h3>The problem</h3>
-              <p>
-                Most customers never found the streaming apps in their TV plan. We had 2.5 weeks to
-                dev handoff, and midway the business decided no one would be staffed to maintain the
-                page.
-              </p>
-            </li>
-            <li>
-              <span class="sn" aria-hidden="true">2</span>
-              <h3>The move</h3>
-              <p>
-                Build on the homepage swimlane that had just shipped, design the customer states the
-                concept skipped, and put every image, label, and limit in a fixed container that
-                someone who isn't a designer can update safely.
-              </p>
-            </li>
-            <li>
-              <span class="sn" aria-hidden="true">3</span>
-              <h3>The result</h3>
-              <p>Upgrades up 37%. 6+ providers added after launch with 0 design interventions.</p>
-            </li>
-          </ol>
-        </section>
-
-        <section id="s-context" class="section">
-          <p class="kicker">01 · Context</p>
-          <h2 class="claim">
-            Ten weeks asked, 2.5 given, then no one was staffed to run the page.
-          </h2>
-          <p class="lead">
-            Spectrum TV plans included streaming apps like ESPN, Peacock, and Paramount+, and most
-            customers never found them. Competitors had polished marketplaces. We had the
-            partnerships but no single place to show them.
-          </p>
-          <p>
-            Leadership approved a personalized storefront concept for the CEO's July 2025
-            shareholder update. My content design partner, our design lead, and I asked for 10
-            weeks. Leadership needed it in about 2.5, from about 6/10 to the 6/27 dev handoff. That
-            date was the forcing function, so the first question on every decision was what already
-            existed.
-            <!-- [confirm: "10 weeks asked" comes from the Case Study deck and Anna 2026-11-06 (story/02); it is not in shared-facts.md.] -->
-          </p>
-          <p>
-            The concept pictured one customer type. By my count it needed about four bespoke card
-            layouts plus a CMS anyone could use.
-            <!-- [confirm: "about four" layouts is Anna's count; which four? story/10 item 56] -->
-          </p>
-          <p>
-            About halfway through, the business decided a product team with no designer or engineer
-            behind it would own the page, and that no one would be staffed to make art for it. No
-            custom imagery, no weekly asks of providers, no designer in the loop. The job changed
-            from designing the concept to designing a system that anyone could operate safely.
-          </p>
-        </section>
-
-        <section id="s-decisions" class="section">
-          <p class="kicker">02 · Key decisions</p>
-          <h2 class="claim">Six decisions, and what each one gave up.</h2>
-
-          <div class="decision" id="d1">
-            <div class="dhead">
-              <div class="dtitle">
-                <span class="dn">Decision 1</span>
-                <h3>Built on the homepage swimlane that had just shipped</h3>
-              </div>
-              <a class="anchor" href="#d1" title="Copy link to this decision">Link</a>
-            </div>
-            <div class="dpair">
-              <div class="dcol rejected">
-                <span class="dtag"><span class="mark" aria-hidden="true">✗</span>Rejected</span>
-                <div
-                  class="imgslot r-16-9"
-                  role="img"
-                  data-asset="concept-bespoke-cards.png"
-                  aria-label="The approved concept, with several bespoke card layouts."
-                >
-                  <span class="mp-chrome" aria-hidden="true"></span>
-                </div>
-                <div class="dnote">
-                  <span class="dlabel">Why it lost</span>
-                  <p class="dpull"><span>Too much to build in 2.5 weeks.</span></p>
-                  <p class="dwhy">
-                    Engineering faced about four custom card layouts and a CMS anyone could use.
-                  </p>
-                </div>
-              </div>
-              <div class="dcol shipped">
-                <span class="dtag"><span class="mark" aria-hidden="true">✓</span>Shipped</span>
-                <div
-                  class="imgslot r-16-9"
-                  role="img"
-                  data-asset="card-simplified-shipped.png"
-                  aria-label="The shipped swimlane card after two simplification passes."
-                >
-                  <span class="mp-chrome" aria-hidden="true"></span>
-                </div>
-                <div class="dnote">
-                  <span class="dlabel">Why it won</span>
-                  <p class="dpull"><span>It already existed.</span></p>
-                  <p class="dwhy">
-                    The container had scroll, arrows, fade, and snap. The card had states, hover,
-                    and focus. Marketplace became a new variant of an existing card.
-                  </p>
-                </div>
-                <span class="wipe" aria-hidden="true"></span>
-              </div>
-            </div>
-            <p class="tradeoff">
-              <b>The trade-off:</b> the concept's range of card shapes gave way to two cards and an
-              existing banner, so marketing got fewer layouts. I started from what engineering
-              already had and asked what could ship in the window, and we rebased the card and
-              swimlane on it. Our read was that customers choose by the show they want to watch, so
-              the art leads the card. Upgrade and Add share one swimlane, because the technical team
-              said two would be more complex, and the MVP has no shopping cart.
-              <!-- [confirm: who proposed the rebase (Anna, with a dev call); story/10 item 3. Homepage swimlane launch date; item 7.
-                   confirm: "customers choose by the show they want to watch" is the team's read. No study in the deck or background/research supports it (story/03); do not write "testing showed".] -->
-            </p>
-          </div>
-
-          <div class="pivot">
-            <div class="ic" aria-hidden="true">↻</div>
-            <div>
-              <p class="k">Where we changed direction</p>
-              <h4>
-                We matched the approved card, found it broke on a long title, and simplified twice.
-              </h4>
-              <p>
-                A “Super Long TV Show Name: Season XYZ” broke the approved layout, and the card
-                broke again on mobile. We reworked the alignment and hierarchy first. It still
-                carried too much, and we spent a day on a direction that didn't pan out.
-              </p>
-              <p>
-                So we cut further than felt comfortable, down to the title, the date, and the app
-                logo, until the show art became the hero. The long title went into the dev spec as a
-                stress test, so engineering knew where the card breaks.
-              </p>
-            </div>
-          </div>
-
-          <div class="decision" id="d2">
-            <div class="dhead">
-              <div class="dtitle">
-                <span class="dn">Decision 2</span>
-                <h3>Chose “Activate” over the exec-favored “Unlock”</h3>
-              </div>
-              <a class="anchor" href="#d2" title="Copy link to this decision">Link</a>
-            </div>
-            <div class="dpair">
-              <div class="dcol rejected">
-                <span class="dtag"><span class="mark" aria-hidden="true">✗</span>Rejected</span>
-                <div
-                  class="imgslot r-16-9"
-                  role="img"
-                  data-asset="cta-unlock-rejected.png"
-                  aria-label="An early prototype card with the “Unlock” label."
-                >
-                  <span class="mp-chrome" aria-hidden="true"></span>
-                </div>
-                <div class="dnote">
-                  <span class="dlabel">Why it lost</span>
-                  <p class="dpull"><span>Abstract, and it failed two checks.</span></p>
-                  <p class="dwhy">
-                    “Unlock” was abstract, it did not translate into Spanish, and it failed
-                    accessibility.
-                  </p>
-                </div>
-              </div>
-              <div class="dcol shipped">
-                <span class="dtag"><span class="mark" aria-hidden="true">✓</span>Shipped</span>
-                <div
-                  class="imgslot r-16-9"
-                  role="img"
-                  data-asset="cta-activate-shipped.png"
-                  aria-label="The same card with the shipped “Activate” label."
-                >
-                  <span class="mp-chrome" aria-hidden="true"></span>
-                </div>
-                <div class="dnote">
-                  <span class="dlabel">Why it won</span>
-                  <p class="dpull"><span>Says exactly what to do.</span></p>
-                  <p class="dwhy">
-                    “Activate” names the action, and it holds up in Spanish and with a screen
-                    reader.
-                  </p>
-                </div>
-                <span class="wipe" aria-hidden="true"></span>
-              </div>
-            </div>
-            <p class="tradeoff">
-              <b>The trade-off:</b> we went against what execs wanted, so the case had to hold up.
-              My content design partner led the language case with the execs, and I led with the
-              design: a component system that carries “Activate” and the full state vocabulary
-              across every card. Together we held the line. The word later went into the guidelines
-              the page owner works from. UX research's August 2025 usability study, run after the
-              6/27 handoff, found TV customers read “Unlock” as an extra payment. It confirmed a
-              call we had already made.
-              <!-- [confirm: the August study is internal research; clear before public. Source: background/research/evaluative-research/25-08-marketplace-mvp-usability.md. Run by UX research, not by Anna or Meg. No sample size on the page on purpose.] -->
-            </p>
-          </div>
-
-          <div class="decision" id="d3">
-            <div class="dhead">
-              <div class="dtitle">
-                <span class="dn">Decision 3</span>
-                <h3>
-                  Designed the states the concept skipped, including a customer with no TV plan
-                </h3>
-              </div>
-              <a class="anchor" href="#d3" title="Copy link to this decision">Link</a>
-            </div>
-            <div class="dpair">
-              <div class="dcol rejected">
-                <span class="dtag"><span class="mark" aria-hidden="true">✗</span>Rejected</span>
-                <div
-                  class="imgslot r-16-9"
-                  role="img"
-                  data-asset="concept-one-customer.png"
-                  aria-label="The concept shown for a single customer type."
-                >
-                  <span class="mp-chrome" aria-hidden="true"></span>
-                </div>
-                <div class="dnote">
-                  <span class="dlabel">Why it lost</span>
-                  <p class="dpull"><span>It pictured one customer.</span></p>
-                  <p class="dwhy">
-                    Customers without TV, with mixed apps, or with nothing left to activate had no
-                    screen.
-                  </p>
-                </div>
-              </div>
-              <div class="dcol shipped">
-                <span class="dtag"><span class="mark" aria-hidden="true">✓</span>Shipped</span>
-                <div
-                  class="imgslot r-16-9"
-                  role="img"
-                  data-asset="card-states-grid.png"
-                  aria-label="The shipped card across its 10+ states."
-                >
-                  <span class="mp-chrome" aria-hidden="true"></span>
-                </div>
-                <div class="dnote">
-                  <span class="dlabel">Why it won</span>
-                  <p class="dpull"><span>One card, 10+ states.</span></p>
-                  <p class="dwhy">Every customer sees a page that fits their plan.</p>
-                </div>
-                <span class="wipe" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="statemap">
-              <table>
-                <caption>
-                  One card, five of its 10+ states. The customer's state picks the variant.
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Customer state</th>
-                    <th scope="col">Card says</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Included, not yet activated</td>
-                    <td>Activate</td>
-                  </tr>
-                  <tr>
-                    <td>Activated</td>
-                    <td>Available to Watch</td>
-                  </tr>
-                  <tr>
-                    <td>Plan tier can improve</td>
-                    <td>Upgrade</td>
-                  </tr>
-                  <tr>
-                    <td>A la carte option</td>
-                    <td>Add</td>
-                  </tr>
-                  <tr>
-                    <td>New season available</td>
-                    <td>New Season</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="tradeoff">
-              <b>The trade-off:</b> more states to specify up front. A senior leader wanted more TV
-              plan sales, so we asked what a customer with no TV plan would want to see. The answer
-              is a page that offers apps to add, or a TV plan to choose with the apps that come with
-              it. My content design partner's state vocabulary and my variants are one system: each
-              state is both a word and a component variant. A new provider fits an existing state,
-              so it needs no new card. The page runs Ready to Watch, Activate, Upgrade &amp; Add,
-              Most Popular, then New Seasons, so customers see what they can watch before they're
-              asked to buy.
-              <!-- [confirm: whether "Choose a TV Plan" stays after a non-TV customer buys an app (story/10 item 89). Page order source: story/03-decision-log.md. Do not tie the order to a metric.] -->
-            </p>
-          </div>
-
-          <div class="decision" id="d4">
-            <div class="dhead">
-              <div class="dtitle">
-                <span class="dn">Decision 4</span>
-                <h3>Gave the hero one 16:9 image, a safe area, and a gradient</h3>
-              </div>
-              <a class="anchor" href="#d4" title="Copy link to this decision">Link</a>
-            </div>
-            <div class="dpair">
-              <div class="dcol rejected">
-                <span class="dtag"><span class="mark" aria-hidden="true">✗</span>Rejected</span>
-                <div
-                  class="imgslot r-32-15"
-                  role="img"
-                  data-asset="hero-nocontrast-rejected.png"
-                  aria-label="An early hero with text placed directly on rotating imagery."
-                >
-                  <span class="mp-chrome" aria-hidden="true"></span>
-                </div>
-                <div class="dnote">
-                  <span class="dlabel">Why it lost</span>
-                  <p class="dpull"><span>Unreadable on busy art.</span></p>
-                  <p class="dwhy">
-                    Text sat directly on rotating images, and it failed accessibility.
-                  </p>
-                </div>
-              </div>
-              <div class="dcol shipped">
-                <span class="dtag"><span class="mark" aria-hidden="true">✓</span>Shipped</span>
-                <div
-                  class="imgslot r-32-15 is-video"
-                  role="img"
-                  data-asset="hero-gradient-loop.mp4"
-                  aria-label="Short loop: the hero keeping its headline readable over different images."
-                >
-                  <span class="mp-chrome" aria-hidden="true"></span>
-                  <!-- Drop the loop in here with zero layout shift:
-                  <video src="assets/hero-gradient-loop.mp4" poster="assets/hero-gradient-shipped.png"
-                         autoplay muted loop playsinline preload="metadata"
-                         aria-label="The hero keeping its headline readable over different images."></video> -->
-                </div>
-                <div class="dnote">
-                  <span class="dlabel">Why it won</span>
-                  <p class="dpull"><span>Readable on any image.</span></p>
-                  <p class="dwhy">
-                    The business would not staff hero art, and providers could not be asked for new
-                    art every week. One 16:9 source image serves every placement, and each container
-                    crops from it. A gradient over the bottom third keeps text readable even on a
-                    weak image. The safe area is the part of the image that survives every crop.
-                  </p>
-                </div>
-                <span class="wipe" aria-hidden="true"></span>
-              </div>
-            </div>
-            <p class="tradeoff">
-              <b>The result:</b> I designed the gradient and the image spec. My content design
-              partner set the safe-zone content rules: character limits, headline-to-CTA order, and
-              which copy appears for which customer segment. Neither works without the other. The
-              exec got the look, marketing got autonomy, customers got readable text, and
-              accessibility approved it. <b>What it gave up:</b> a month after launch the gradient
-              left the cards too little safe area, and the cards dropped it (see After launch).
-              <!-- [confirm: who built the hero CMS template (NEEDS-DECISIONS #43). The page says the hero is templated and does not say by whom.
-                   confirm: how a static, generic hero fits the per-segment targeting rules (story/03 open item).
-                   confirm: the 4.5:1 contrast figure stays off the page until the accessibility sign-off states it (story/10 items 43, 48, 77).
-                   confirm: partner key art (the Peacemaker example) needs clearance before use as the screenshot.] -->
-            </p>
-          </div>
-
-          <div class="decision" id="d5">
-            <div class="dhead">
-              <div class="dtitle">
-                <span class="dn">Decision 5</span>
-                <h3>
-                  Put every variable input in a fixed container, for an owner with no designer
-                </h3>
-              </div>
-              <a class="anchor" href="#d5" title="Copy link to this decision">Link</a>
-            </div>
-            <ul class="facts">
-              <li>
-                <b>Fixed containers:</b> images by ratio and safe area, copy by character limit, the
-                hero by four call-to-action states, providers by content key. The limits sit inside
-                the templates, so most mistakes stay harmless.
-              </li>
-              <li>
-                <b>A copy deck in two languages,</b> embedded in Figma, so engineering and marketing
-                work from the same words.
-              </li>
-              <li>
-                <b>Logic in Jira</b> for each customer state, and static copy kept apart from
-                dynamic copy.
-              </li>
-              <li>
-                <b>A guidelines file for the page owner,</b> written by my content design partner
-                and me: voice and template standards from her, component and image specs from me.
-              </li>
-              <li>
-                <b>A declined option:</b> a hero call to action derived from what each customer
-                owns. A stakeholder wanted it. We kept one image and one CTA, chosen in the CMS from
-                four recommended states (Activate, Watch, Upgrade, Add), which cut build cost.
-              </li>
-            </ul>
-            <div
-              class="imgslot r-2-1"
-              role="img"
-              data-asset="card-anatomy-diagram.png"
-              aria-label="Card anatomy: show art, app logo, title, and state label, with character limit zones marked."
-            >
-              <span class="mp-chrome" aria-hidden="true"></span>
-            </div>
-            <p class="caption">
-              One card, fixed zones. The art leads, and the logo, title, and state label each get a
-              set space and a character limit.
-            </p>
-            <p class="tradeoff">
-              <b>The trade-off:</b> fixed containers limit what marketing can try, and the hero has
-              less personalization at launch. They also keep the page working when the person
-              updating it isn't a designer.
-              <!-- [confirm: hero was static at launch (one image, one CTA) and the carousel followed 10/17/2025, Anna's account (story/10 item 9a); Meg's deck lists the carousel as shipped (NEEDS-DECISIONS #47).
-                   confirm: when the ownership move was known relative to the guidelines (story/10 item 91); whether the owner team used the file without coming back (items 75, 83).] -->
-            </p>
-          </div>
-
-          <div class="decision" id="d6">
-            <div class="dhead">
-              <div class="dtitle">
-                <span class="dn">Decision 6</span>
-                <h3>Coded the logo sizing rule with a dev lead so logos size themselves</h3>
-              </div>
-              <a class="anchor" href="#d6" title="Copy link to this decision">Link</a>
-            </div>
-            <ul class="facts">
-              <li>
-                <b>The problem:</b> provider logos arrive in many shapes, and the owner team has no
-                designer to size each one by hand.
-              </li>
-              <li>
-                <b>The rule:</b> two classes by aspect ratio, wide and tall, each with its own
-                flexbox. A logo falls into one class and the container sizes it. The logo and the
-                CTA text share one fixed-height row, so the text stays on one line.
-              </li>
-              <li>
-                <b>How it got built:</b> I worked out the rule and the flexbox logic one to one with
-                a dev lead, so the design and the build matched. It came in the November card
-                update, after launch.
-              </li>
-            </ul>
-            <p class="tradeoff">
-              <b>The trade-off:</b> two classes give up a perfect fit for every mark, and ratios
-              between the classes are not covered yet. Every logo gets a predictable fit, and a new
-              logo needs no design time.
-              <!-- [confirm: ratio thresholds and the gap between classes (story/10 item 120); whether the flexbox work merged as designed (item 121); dev lead's title only (item 122). Do not quote numbers until settled.] -->
-            </p>
-          </div>
-        </section>
-
-        <section id="s-final" class="section">
-          <p class="kicker">03 · Final design</p>
-          <h2 class="claim">The shipped page puts what to watch before what to buy.</h2>
-          <div class="livelinks">
-            <a
-              class="livelink"
-              href="https://corporate.charter.com/newsroom/spectrum-introduces-the-spectrum-app-store"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><span class="badge">Press</span>Launch announcement ↗</a
-            >
-          </div>
-          <div class="scrolly">
-            <div class="stage">
-              <div
-                class="imgslot r-4-5"
-                role="img"
-                data-asset="final-marketplace-scrolly.png"
-                aria-label="The final marketplace page from the hero through the swimlanes."
-              >
-                <span class="mp-chrome" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="steps">
-              <div class="callout active">
-                <span class="cn">1</span>
-                <p>The swimlane card, simplified so the show art leads. This is Decision 1.</p>
-              </div>
-              <div class="callout">
-                <span class="cn">2</span>
-                <p>A 16:9 hero with a safe area and a gradient. This is Decision 4.</p>
-              </div>
-              <div class="callout">
-                <span class="cn">3</span>
-                <p>
-                  One component, a different state per customer. Section order: Ready to Watch,
-                  Activate, Upgrade &amp; Add, Most Popular, New Seasons. This is Decision 3.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <figure class="videofig">
-            <div
-              class="imgslot r-16-9 is-video"
-              role="img"
-              data-asset="marketplace-flow.mp4"
-              aria-label="Screen recording: browsing the marketplace, then activating an app from a card."
-            >
-              <span class="mp-chrome" aria-hidden="true"></span>
-              <!-- Drop the recording in here with zero layout shift:
-              <video src="assets/marketplace-flow.mp4" poster="assets/marketplace-flow-poster.jpg"
-                     autoplay muted loop playsinline preload="metadata"
-                     aria-label="Browsing the marketplace, then activating an app from a card."></video> -->
-            </div>
-            <figcaption class="caption">
-              The shipped flow: browse a swimlane, open a card, Activate. 20 seconds, no audio.
-            </figcaption>
-          </figure>
-        </section>
-
-        <section id="s-after" class="section">
-          <p class="kicker">04 · After launch</p>
-          <h2 class="claim">Each new constraint replaced the last answer.</h2>
-          <ul class="facts">
-            <li>
-              <b>October 2025:</b> the public launch was October 9, with stand-in imagery in places
-              because good assets weren't available. A dynamic hero carousel followed on October 17.
-            </li>
-            <li>
-              <b>Accessibility review:</b> the review asked for more contrast on the carousel
-              arrows, which is hard over busy images, and for the carousel position to be announced
-              to screen readers. Both were resolved in the October 17 carousel.
-            </li>
-            <li>
-              <b>November 2025:</b> about a month after launch, the page owner team asked for title
-              attribution on every card. Providers place titles differently in their art, and the
-              gradient left too small a safe area. The image provider supplies standard 16:9 and 3:4
-              ratios with attribution built in, so the cards moved to those ratios with no gradient.
-              The hero kept its gradient. We also added play and pause to the carousel.
-              Accessibility approved the package on 11/06/2025.
-            </li>
-            <li><b>Logos:</b> sized by the two-class rule in Decision 6.</li>
-          </ul>
-          <p>
-            Each answer replaced the last one, and each round also cut build and maintenance cost.
-          </p>
-          <!-- [confirm: accessibility review detail comes from the internal accessibility trail (artifacts/post-mvp-iterations-oct-nov-2025.md section 5); clear before public.
-               confirm: 16:9 and 3:4 are spec values from the Asset Specs and the 11-03 deck, internal; clear in the public pass.
-               confirm: stand-in imagery at launch is Anna's account (concept file section 8).] -->
-        </section>
-
-        <section id="s-outcomes" class="section">
-          <p class="kicker">05 · Outcomes</p>
-          <h2 class="claim">Upgrades rose 37%, and the system scaled without us.</h2>
-          <div class="mp-bleed">
-            <div class="outcomes">
-              <div class="ocard">
-                <span class="lens">Business</span>
-                <div class="onum" data-count="37" data-prefix="+" data-suffix="%">+37%</div>
-                <div class="olab">A la carte upgrades and purchases</div>
-                <div class="ometh">Entertainment-first discovery. Q4 2025 business review.</div>
-              </div>
-              <div class="ocard">
-                <span class="lens">Navigation</span>
-                <div class="onum" data-count="15" data-prefix="+" data-suffix="%">+15%</div>
-                <div class="olab">Click-through rate</div>
-                <div class="ometh">Validated entry-point placement. Q4 2025 business review.</div>
-              </div>
-              <div class="ocard">
-                <span class="lens">Scale</span>
-                <div class="onum" data-count="6" data-prefix="" data-suffix="+">6+</div>
-                <div class="olab">Providers added, 0 design interventions</div>
-                <div class="ometh">
-                  After launch, across external providers. Q4 2025 business review.
-                </div>
-              </div>
-            </div>
-            <p class="caption">
-              Also: +10% streaming-app activation and +18% TV-plan upgrades. These are team results
-              from the launch, reported in the Q4 2025 business review. The review gives the lifts
-              without a baseline or a time window, so read them as directional.
-              <!-- [confirm: baseline and window for each lift are not in the source (story/04 open items). Say "validated", not "drove", for +15%. Keep the 0 design interventions figure attributed to the business review; it is not a press claim.] -->
-            </p>
-          </div>
-          <p>
-            12+ providers have launched on the store to date, and the count grows every month.
-            Netflix joined in June 2026 (<a
-              href="https://corporate.charter.com/newsroom/netflix-now-available-in-spectrum-app-store"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Charter announcement</a
-            >).
-          </p>
-        </section>
-
-        <section id="s-reflection" class="section">
-          <p class="kicker">06 · Reflection</p>
-          <h2 class="claim">The research came after handoff. Next time it comes first.</h2>
-          <ul class="facts">
-            <li>Ask who will operate the page after launch, before designing anything.</li>
-            <li>
-              Bring research into the room on day one. UX research tested a working prototype on
-              August 5 and 6, 2025, after handoff and before launch. It showed that “Ready to Watch”
-              set an expectation of instant playback while the Watch Now button sat low on the app
-              detail page. We would have wanted that before handoff.
-            </li>
-            <li>Test on mobile earlier.</li>
-            <li>Phase the launch: core swimlanes first, hero carousel and targeting after.</li>
-            <li>
-              Test CTAs by segment, something my content design partner and I would build in from
-              the start.
-            </li>
-            <li>
-              Post-launch tracking points at the next problem: awareness kept rising while
-              confidence in understanding the offer fell, and unclear activation steps stayed the
-              top barrier.
-            </li>
-          </ul>
-          <!-- [confirm: whether the Watch Now / Ready to Watch fix shipped before launch or as a fast follow (story/03 "Not documented").
-               confirm: the Q1 2026 awareness and confidence tracking is internal market research (story/04 "Post-launch context"); clear before public.] -->
-        </section>
-
-        <section id="s-howbuilt" class="section">
-          <p class="kicker">07 · How it was built</p>
-          <h2 class="claim">Built on Kite, specced for three audiences.</h2>
-          <p>We treated the handoff as part of the design.</p>
-          <dl class="buildlist">
-            <div>
-              <dt>Tools</dt>
-              <dd>
-                Figma, on Kite (Spectrum's design system). Drupal for the CMS, so marketing can
-                update the page without a code change.
-              </dd>
-            </div>
-            <div>
-              <dt>Engineering</dt>
-              <dd>
-                I specced every state: spacing, type, and color tokens, focus states, ARIA notes,
-                breakpoint guides, and the long-title stress test.
-              </dd>
-            </div>
-            <div>
-              <dt>Marketing</dt>
-              <dd>
-                My content design partner wrote the content templates with character limits, CMS
-                guides for hero targeting, voice and tone guidelines, and state-language rules.
-              </dd>
-            </div>
-            <div>
-              <dt>Page owner</dt>
-              <dd>
-                Together we wrote the Marketplace Guidelines: image and component specs, plus voice
-                and template standards.
-              </dd>
-            </div>
-          </dl>
-        </section>
-      </main>
-    </div>
-
-    <!-- ============ END NAV ============ -->
-    <nav class="endnav" aria-label="More case studies">
-      <a class="endcard next" href="case-2.html"><h3>Next: Case study 2</h3></a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>Launching the Spectrum App Store | Anna Neiman</title>
+<meta name="description" content="Concept to dev handoff in two and a half weeks, then the system that let it scale: the Spectrum App Store hub for activating, managing, upgrading, or buying apps.">
+<link rel="icon" href="/annaneiman-portfolio/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/annaneiman-portfolio/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/annaneiman-portfolio/apple-touch-icon.png">
+<link rel="preload" href="/annaneiman-portfolio/assets/fonts/inter-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/annaneiman-portfolio/assets/fonts/instrument-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/annaneiman-portfolio/assets/tokens.css">
+<link rel="stylesheet" href="/annaneiman-portfolio/assets/base.css">
+<link rel="stylesheet" href="/annaneiman-portfolio/assets/components.css">
+<link rel="stylesheet" href="/annaneiman-portfolio/assets/case.css">
+</head>
+<body class="c-case">
+<a class="c-skip" href="#main">Skip to content</a>
+<header class="c-header">
+  <div class="container">
+    <nav class="c-nav" aria-label="Primary">
+      <ul class="c-nav__list">
+        <li><a href="index.html#work" aria-current="page">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
+<main id="main">
 
-    <footer class="site">
-      <p>
-        Let's talk: <a href="mailto:aneiman.design@gmail.com">aneiman.design@gmail.com</a> · ©
-        <span id="year">2026</span> Anna Neiman
-      </p>
-    </footer>
-
-    <!-- mobile outcome bar (real labelled region, NOT aria-hidden) -->
-    <div class="mobilebar" role="region" aria-label="Case outcome">
-      <span class="m-out">+37%</span>
-      <span class="m-lab">a la carte<br />upgrades</span>
-      <a class="m-jump" href="#s-outcomes">Outcomes</a>
+<div class="c-cs-main">
+  
+<div class="c-cs-intro">
+  <figure class="c-cs-demo" data-cs-demo>
+    <div class="c-cs-demo__preview" role="img" aria-label="Demo of the Spectrum App Store hero carousel, step 1: Hero carousel. Included with your plan: Your streaming apps.">
+      <div class="c-cs-demo__slide" aria-hidden="true">
+        <span class="c-cs-demo__eyebrow">Included with your plan</span>
+        <span class="c-cs-demo__head">Your streaming<br>apps</span>
+        <span class="c-cs-demo__cta">Activate</span>
+      </div>
+      <span class="c-cs-demo__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </div>
+    <div class="c-cs-demo__prog" aria-hidden="true"><i data-on></i><i></i><i></i><i></i></div>
+    <figcaption class="c-cs-demo__cap">
+      <span class="c-cs-demo__step"><b>01</b><span>Hero carousel</span></span>
+      <button class="c-cs-demo__pause" type="button" aria-label="Pause carousel" data-demo-pause hidden>
+        <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><g data-icon-pause><rect x="17" y="15" width="4" height="14"/><rect x="24" y="15" width="4" height="14"/></g><path data-icon-play d="M18 14l12 8-12 8z" hidden/></svg>
+      </button>
+    </figcaption>
+  </figure>
+  <header class="c-cs-case" aria-labelledby="cs-title">
+    <div class="c-cs-case__claim">
+      <p class="c-cs-eyebrow t-kicker">Spectrum App Store · Product designer</p>
+      <h1 class="c-cs-case__title" id="cs-title">I gave customers one place to find their apps.</h1>
+      <p class="c-cs-case__sum">As the only product designer on the Spectrum App Store, I led the work from concept to dev handoff, then built the design system that helped it scale. One hub for activating, upgrading, or buying apps on Spectrum.</p>
+    </div>
+    <dl class="c-cs-case__details">
+      <div class="c-cs-case__row c-cs-case__row--out">
+        <dt>Outcomes</dt>
+        <dd>
+          <span class="c-cs-case__lines"><strong>+10% activation rate</strong><span class="c-cs-case__sep" aria-hidden="true">·</span><strong>+37% upgrades &amp; purchases</strong></span>
+          <a class="c-cs-case__link" href="#outcomes" data-jump>All outcomes</a>
+        </dd>
+      </div>
+      <div class="c-cs-case__row"><dt>Role</dt><dd>Senior Product Designer</dd></div>
+      <div class="c-cs-case__row"><dt>Scope</dt><dd>0 to 1</dd></div>
+      <div class="c-cs-case__row"><dt>Timeline</dt><dd>2.5 weeks to dev handoff, 2025</dd></div>
+    </dl>
+  </header>
+</div>
 
-    <script>
-      (function () {
-        "use strict";
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var hasIO = "IntersectionObserver" in window;
+  <section class="c-cs-snap" aria-labelledby="snap-k">
+  <p class="c-cs-eyebrow t-kicker" id="snap-k">60-second snapshot</p>
+  <ol class="c-cs-acc" data-acc>
+    <li class="c-cs-acc__item">
+      <button class="c-cs-acc__btn" type="button" id="snap-b1" aria-expanded="true" aria-controls="snap-p1" disabled>
+        <span class="c-cs-acc__ico" aria-hidden="true"></span>
+        <span class="c-cs-acc__t">Customers had apps included in their plan and couldn’t find them</span>
+      </button>
+      <div class="c-cs-acc__panel" id="snap-p1" role="region" aria-labelledby="snap-b1"><p>There was no clear way to reach the apps in their plan. Subscriptions were spread across separate apps, with no single place to see or manage them. Spectrum needed a marketplace or a hub</p>
+      </div>
+    </li>
+    <li class="c-cs-acc__item">
+      <button class="c-cs-acc__btn" type="button" id="snap-b2" aria-expanded="false" aria-controls="snap-p2" disabled>
+        <span class="c-cs-acc__ico" aria-hidden="true"></span>
+        <span class="c-cs-acc__t">Ten weeks was the ask. <br class="c-cs-br-xs">I had two and a half</span>
+      </button>
+      <div class="c-cs-acc__panel" id="snap-p2" role="region" aria-labelledby="snap-b2"><p>Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. Volutpat semper consectetur euismod egestas eu suspendisse lectus amet.</p>
+      </div>
+    </li>
+    <li class="c-cs-acc__item">
+      <button class="c-cs-acc__btn" type="button" id="snap-b3" aria-expanded="false" aria-controls="snap-p3" disabled>
+        <span class="c-cs-acc__ico" aria-hidden="true"></span>
+        <span class="c-cs-acc__t">Halfway through, the page needed to run without me</span>
+      </button>
+      <div class="c-cs-acc__panel" id="snap-p3" role="region" aria-labelledby="snap-b3"><p>Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. Volutpat semper consectetur euismod egestas eu suspendisse lectus amet.</p>
+      </div>
+    </li>
+    <li class="c-cs-acc__item">
+      <button class="c-cs-acc__btn" type="button" id="snap-b4" aria-expanded="false" aria-controls="snap-p4" disabled>
+        <span class="c-cs-acc__ico" aria-hidden="true"></span>
+        <span class="c-cs-acc__t">Every new provider fit the same cards</span>
+      </button>
+      <div class="c-cs-acc__panel" id="snap-p4" role="region" aria-labelledby="snap-b4"><p>Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. Volutpat semper consectetur euismod egestas eu suspendisse lectus amet.</p>
+      </div>
+    </li>
+  </ol>
+</section>
 
-        /* current year */
-        var y = document.getElementById("year");
-        if (y) y.textContent = new Date().getFullYear();
+  
+<noscript>
+  <nav class="c-cs-toc" aria-label="On this page">
+    <ol>
+      <li><a href="#context"><span class="c-cs-sheet__num">01</span><span>Context</span></a></li>
+      <li><a href="#decisions"><span class="c-cs-sheet__num">02</span><span>Key decisions</span></a></li>
+      <li><a href="#final"><span class="c-cs-sheet__num">03</span><span>Final design</span></a></li>
+      <li><a href="#after"><span class="c-cs-sheet__num">04</span><span>After launch</span></a></li>
+      <li><a href="#outcomes"><span class="c-cs-sheet__num">05</span><span>Outcomes</span></a></li>
+      <li><a href="#reflection"><span class="c-cs-sheet__num">06</span><span>Reflection</span></a></li>
+    </ol>
+  </nav>
+</noscript>
+<nav class="c-cs-bar" aria-label="On this page" data-cs-bar hidden>
+  <button class="c-cs-bar__btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cs-sheet">
+    <span class="c-cs-bar__n" data-bar-n>01</span>
+    <span class="c-cs-bar__name" data-bar-name>Context</span>
+    <span class="c-cs-bar__pos" data-bar-pos>1 of 6</span>
+    <svg class="c-cs-bar__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <span class="c-cs-bar__track" aria-hidden="true"><i data-bar-fill></i></span>
+</nav>
+<dialog class="c-cs-sheet" id="cs-sheet" aria-labelledby="cs-sheet-h" data-cs-sheet>
+  <div class="c-cs-sheet__head">
+    <div><h2 class="c-cs-sheet__h" id="cs-sheet-h" tabindex="-1">On this page</h2><p class="c-cs-sheet__read">Approx 8 min read</p></div>
+    <button class="c-cs-sheet__x" type="button" aria-label="Close contents" data-sheet-close><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div>
+    <ol>
+      <li><a href="#context" data-sec="context"><span class="c-cs-sheet__num">01</span><span>Context</span></a></li>
+      <li><a href="#decisions" data-sec="decisions"><span class="c-cs-sheet__num">02</span><span>Key decisions</span></a></li>
+      <li><a href="#final" data-sec="final"><span class="c-cs-sheet__num">03</span><span>Final design</span></a></li>
+      <li><a href="#after" data-sec="after"><span class="c-cs-sheet__num">04</span><span>After launch</span></a></li>
+      <li><a href="#outcomes" data-sec="outcomes"><span class="c-cs-sheet__num">05</span><span>Outcomes</span></a></li>
+      <li><a href="#reflection" data-sec="reflection"><span class="c-cs-sheet__num">06</span><span>Reflection</span></a></li>
+    </ol>
+  </div>
+</dialog>
+<section class="c-cs-sec" id="context" aria-labelledby="context-h" data-cs-sec data-num="01" data-nav="Context">
+  <header class="c-cs-sec__head">
+  <p class="c-cs-eyebrow t-kicker">01 · Project context</p>
+  <h2 class="c-cs-sec__h" id="context-h" tabindex="-1">Customers had streaming apps and didn’t know it</h2>
+</header>
 
-        /* reading-progress bar */
-        var bar = document.getElementById("progress");
-        function onScroll() {
-          var h = document.documentElement;
-          var max = h.scrollHeight - h.clientHeight;
-          if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
-        }
-        document.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
+  <div class="c-cs-block"><h3 class="c-cs-block__h">The problem</h3><p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. Volutpat semper consectetur euismod egestas eu suspendisse lectus amet. Ut a faucibus quis at. Arcu odio platea fames enim blandit a a habitant diam. Amet sagittis sed tempus penatibus amet at.</p></div>
+  
+<figure class="c-cs-fig">
+  <div class="c-cs-ph" role="img" aria-label="Reference screens:
+provider apps. Before."><span class="c-cs-ph__label t-caption">Reference screens:
+provider apps</span></div>
+  <figcaption class="c-cs-cap"><b>Before.</b> [One line on what the reader is looking at.]</figcaption>
+</figure>
 
-        /* 60-second panel: steps ease in once, only when motion is allowed */
-        var sixty = document.querySelector(".sixty");
-        if (sixty && hasIO && !reduce) {
-          sixty.classList.add("pre");
-          var sxo = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (en) {
-                if (en.isIntersecting) {
-                  sixty.classList.remove("pre");
-                  sxo.unobserve(sixty);
-                }
-              });
-            },
-            { threshold: 0.3 }
-          );
-          sxo.observe(sixty);
-        }
+  <div class="c-cs-block"><h3 class="c-cs-block__h">My job</h3><p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. Volutpat semper consectetur euismod egestas eu suspendisse lectus amet. Ut a faucibus quis at. Arcu odio platea fames enim blandit a a habitant diam. Amet sagittis sed tempus penatibus amet at.</p></div>
+  <div class="c-cs-block"><h3 class="c-cs-block__h">What success meant</h3><p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. Volutpat semper consectetur euismod egestas eu suspendisse lectus amet. Ut a faucibus quis at. Arcu odio platea fames enim blandit a a habitant diam. Amet sagittis sed tempus penatibus amet at.</p></div>
+  
+<figure class="c-cs-fig">
+  <div class="c-cs-ph" role="img" aria-label="Show all provider cards
+and their possible states. The product."><span class="c-cs-ph__label t-caption">Show all provider cards
+and their possible states</span></div>
+  <figcaption class="c-cs-cap"><b>The product.</b> [One line.]</figcaption>
+</figure>
 
-        /* count-up (shared contract: data-prefix + value + data-suffix) */
-        function countUp(el) {
-          var target = parseFloat(el.dataset.count);
-          var pre = el.dataset.prefix || "",
-            suf = el.dataset.suffix || "";
-          var dec = target % 1 !== 0 ? 1 : 0;
-          if (reduce) {
-            el.textContent = pre + target.toFixed(dec) + suf;
-            return;
-          }
-          var start = null,
-            dur = 1100;
-          function step(t) {
-            if (!start) start = t;
-            var p = Math.min((t - start) / dur, 1),
-              e = 1 - Math.pow(1 - p, 3);
-            el.textContent = pre + (target * e).toFixed(dec) + suf;
-            if (p < 1) requestAnimationFrame(step);
-          }
-          requestAnimationFrame(step);
-        }
-        var counters = document.querySelectorAll("[data-count]");
-        if (hasIO && !reduce) {
-          var co = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (en) {
-                if (en.isIntersecting) {
-                  countUp(en.target);
-                  co.unobserve(en.target);
-                }
-              });
-            },
-            { threshold: 0.6 }
-          );
-          counters.forEach(function (c) {
-            co.observe(c);
-          });
-        } else {
-          counters.forEach(countUp);
-        }
+</section>
+<section class="c-cs-sec" id="decisions" aria-labelledby="decisions-h" data-cs-sec data-num="02" data-nav="Key decisions">
+  <header class="c-cs-sec__head">
+  <p class="c-cs-eyebrow t-kicker">02 · Key decisions</p>
+  <h2 class="c-cs-sec__h" id="decisions-h" tabindex="-1">Lorem ipsum dolor sit amet consectetur. Augue massa nulla mattis eget donec.</h2>
+  <p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. </p>
+</header>
 
-        /* decision reveal (check wipe), with no-IO fallback revealing all */
-        var decisions = document.querySelectorAll(".decision");
-        if (hasIO && !reduce) {
-          var dio = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (en) {
-                if (en.isIntersecting) {
-                  en.target.classList.add("in");
-                  dio.unobserve(en.target);
-                }
-              });
-            },
-            { threshold: 0.3 }
-          );
-          decisions.forEach(function (d) {
-            dio.observe(d);
-          });
-        } else {
-          decisions.forEach(function (d) {
-            d.classList.add("in");
-          });
-        }
+  <article class="c-cs-dec" aria-labelledby="dec1-h">
+  <div class="c-cs-dec__top"><span class="c-cs-dec__badge" aria-hidden="true">01</span><p class="c-cs-eyebrow t-kicker">Decision 1 of 3</p></div>
+  <h3 class="c-cs-dec__h" id="dec1-h">Built on a newly built card I created a variant of the existing component to match the concept</h3>
+  <p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Fames venenatis fames sagittis ac. Eget magna dui bibendum nisi fermentum orci quis donec placerat. Risus cursus lacus mi nisl vulputate neque quis nec. Vehicula leo tempor nibh donec molestie consequat tempor porttitor auctor. Tincidunt nisl risus amet eleifend leo in consectetur. Tincidunt platea elementum varius eu.</p>
+  <div class="c-cs-lane" data-cs-lane data-n="1">
+  <div class="c-cs-lane__vp">
+    <div class="c-cs-lane__track" role="region" aria-label="Rejected vs. shipped, decision 1">
+    <ul class="c-cs-lane__list">
+      <li><figure class="c-cs-opt c-cs-opt--rejected">
+  <div class="c-cs-ph c-cs-ph--lane" role="img" aria-label="Original card concept. Rejected."><span class="c-cs-ph__label t-caption">Original card concept</span></div>
+  <figcaption class="c-cs-cap"><b>Rejected.</b> Why this design lost</figcaption>
+  <p class="c-cs-opt__body">Lorem ipsum dolor sit amet consectetur. Euismod maecenas at at facilisi senectus volutpat. Id turpis nisl gravida pellentesque interdum dui ornare vel dignissim. Vel elementum mi nam amet eget habitasse eu ut. Malesuada habitasse est dictum vel.</p>
+</figure>
+</li>
+      <li><figure class="c-cs-opt c-cs-opt--shipped">
+  <div class="c-cs-ph c-cs-ph--lane" role="img" aria-label="Original card concept. Shipped."><span class="c-cs-ph__label t-caption">Original card concept</span></div>
+  <figcaption class="c-cs-cap"><b>Shipped.</b> Why this design won</figcaption>
+  <p class="c-cs-opt__body">Lorem ipsum dolor sit amet consectetur. Euismod maecenas at at facilisi senectus volutpat. Id turpis nisl gravida pellentesque interdum dui ornare vel dignissim. Vel elementum mi nam amet eget habitasse eu ut. Malesuada habitasse est dictum vel.</p>
+</figure>
+</li>
+    </ul>
+    </div>
+    <span class="c-cs-lane__fade" aria-hidden="true"></span>
+  </div>
+  <div class="c-cs-lane__row">
+    <p class="c-cs-lane__pos" aria-live="polite" data-lane-pos>1 of 2 · Swipe or use arrows</p>
+    <button class="c-cs-lane__btn" type="button" aria-label="Previous option, decision 1" disabled data-lane-prev hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <button class="c-cs-lane__btn" type="button" aria-label="Next option, decision 1" data-lane-next hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
 
-        /* scrollytelling callouts */
-        var callouts = Array.prototype.slice.call(document.querySelectorAll(".callout"));
-        if (hasIO) {
-          var cio = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (en) {
-                if (en.isIntersecting) {
-                  callouts.forEach(function (c) {
-                    c.classList.remove("active");
-                  });
-                  en.target.classList.add("active");
-                }
-              });
-            },
-            { rootMargin: "-45% 0px -45% 0px" }
-          );
-          callouts.forEach(function (c) {
-            cio.observe(c);
-          });
-        }
+</article>
 
-        /* decision deep-link copy */
-        document.querySelectorAll(".dhead .anchor").forEach(function (a) {
-          a.addEventListener("click", function (e) {
-            e.preventDefault();
-            var url = location.href.split("#")[0] + a.getAttribute("href");
-            var done = function () {
-              var t = a.textContent;
-              a.textContent = "Copied";
-              setTimeout(function () {
-                a.textContent = t;
-              }, 1200);
-            };
-            if (navigator.clipboard) {
-              navigator.clipboard.writeText(url).then(done, done);
-            } else {
-              history.replaceState(null, "", a.getAttribute("href"));
-              done();
-            }
-          });
-        });
+  <article class="c-cs-dec" aria-labelledby="dec2-h">
+  <div class="c-cs-dec__top"><span class="c-cs-dec__badge" aria-hidden="true">02</span><p class="c-cs-eyebrow t-kicker">Decision 2 of 3</p></div>
+  <h3 class="c-cs-dec__h" id="dec2-h">A gradient and a safe zone let marketing swap any hero without a designer.</h3>
+  <p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Fames venenatis fames sagittis ac. Eget magna dui bibendum nisi fermentum orci quis donec placerat. Risus cursus lacus mi nisl vulputate neque quis nec. Vehicula leo tempor nibh donec molestie consequat tempor porttitor auctor. Tincidunt nisl risus amet eleifend leo in consectetur. Tincidunt platea elementum varius eu.</p>
+  <div class="c-cs-lane" data-cs-lane data-n="2">
+  <div class="c-cs-lane__vp">
+    <div class="c-cs-lane__track" role="region" aria-label="Rejected vs. shipped, decision 2">
+    <ul class="c-cs-lane__list">
+      <li><figure class="c-cs-opt c-cs-opt--rejected">
+  <div class="c-cs-ph c-cs-ph--lane" role="img" aria-label="Original card concept. Rejected."><span class="c-cs-ph__label t-caption">Original card concept</span></div>
+  <figcaption class="c-cs-cap"><b>Rejected.</b> Why this design lost</figcaption>
+  <p class="c-cs-opt__body">Lorem ipsum dolor sit amet consectetur. Euismod maecenas at at facilisi senectus volutpat. Id turpis nisl gravida pellentesque interdum dui ornare vel dignissim. Vel elementum mi nam amet eget habitasse eu ut. Malesuada habitasse est dictum vel.</p>
+</figure>
+</li>
+      <li><figure class="c-cs-opt c-cs-opt--shipped">
+  <div class="c-cs-ph c-cs-ph--lane" role="img" aria-label="Original card concept. Shipped."><span class="c-cs-ph__label t-caption">Original card concept</span></div>
+  <figcaption class="c-cs-cap"><b>Shipped.</b> Why this design won</figcaption>
+  <p class="c-cs-opt__body">Lorem ipsum dolor sit amet consectetur. Euismod maecenas at at facilisi senectus volutpat. Id turpis nisl gravida pellentesque interdum dui ornare vel dignissim. Vel elementum mi nam amet eget habitasse eu ut. Malesuada habitasse est dictum vel.</p>
+</figure>
+</li>
+    </ul>
+    </div>
+    <span class="c-cs-lane__fade" aria-hidden="true"></span>
+  </div>
+  <div class="c-cs-lane__row">
+    <p class="c-cs-lane__pos" aria-live="polite" data-lane-pos>1 of 2 · Swipe or use arrows</p>
+    <button class="c-cs-lane__btn" type="button" aria-label="Previous option, decision 2" disabled data-lane-prev hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <button class="c-cs-lane__btn" type="button" aria-label="Next option, decision 2" data-lane-next hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
 
-        /* spine nav scrollspy: set AND clear aria-current (exactly one) */
-        var navlinks = Array.prototype.slice.call(document.querySelectorAll(".spinenav a"));
-        var sections = navlinks
-          .map(function (a) {
-            return document.querySelector(a.getAttribute("href"));
-          })
-          .filter(Boolean);
-        if (hasIO) {
-          var sio = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (en) {
-                if (en.isIntersecting) {
-                  var i = sections.indexOf(en.target);
-                  navlinks.forEach(function (l, j) {
-                    if (j === i) {
-                      l.classList.add("active");
-                      l.setAttribute("aria-current", "true");
-                    } else {
-                      l.classList.remove("active");
-                      l.removeAttribute("aria-current");
-                    }
-                  });
-                }
-              });
-            },
-            { rootMargin: "-20% 0px -60% 0px" }
-          );
-          sections.forEach(function (s) {
-            sio.observe(s);
-          });
-        }
-      })();
-    </script>
-  </body>
+</article>
+
+  <article class="c-cs-dec" aria-labelledby="dec3-h">
+  <div class="c-cs-dec__top"><span class="c-cs-dec__badge" aria-hidden="true">03</span><p class="c-cs-eyebrow t-kicker">Decision 3 of 3</p></div>
+  <h3 class="c-cs-dec__h" id="dec3-h">Every input got a fixed container, so a team with no designer could run the page.</h3>
+  <p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Fames venenatis fames sagittis ac. Eget magna dui bibendum nisi fermentum orci quis donec placerat. Risus cursus lacus mi nisl vulputate neque quis nec. Vehicula leo tempor nibh donec molestie consequat tempor porttitor auctor. Tincidunt nisl risus amet eleifend leo in consectetur. Tincidunt platea elementum varius eu.</p>
+  <div class="c-cs-lane" data-cs-lane data-n="3">
+  <div class="c-cs-lane__vp">
+    <div class="c-cs-lane__track" role="region" aria-label="Rejected vs. shipped, decision 3">
+    <ul class="c-cs-lane__list">
+      <li><figure class="c-cs-opt c-cs-opt--rejected">
+  <div class="c-cs-ph c-cs-ph--lane" role="img" aria-label="Original card concept. Rejected."><span class="c-cs-ph__label t-caption">Original card concept</span></div>
+  <figcaption class="c-cs-cap"><b>Rejected.</b> Why this design lost</figcaption>
+  <p class="c-cs-opt__body">Lorem ipsum dolor sit amet consectetur. Euismod maecenas at at facilisi senectus volutpat. Id turpis nisl gravida pellentesque interdum dui ornare vel dignissim. Vel elementum mi nam amet eget habitasse eu ut. Malesuada habitasse est dictum vel.</p>
+</figure>
+</li>
+      <li><figure class="c-cs-opt c-cs-opt--shipped">
+  <div class="c-cs-ph c-cs-ph--lane" role="img" aria-label="Original card concept. Shipped."><span class="c-cs-ph__label t-caption">Original card concept</span></div>
+  <figcaption class="c-cs-cap"><b>Shipped.</b> Why this design won</figcaption>
+  <p class="c-cs-opt__body">Lorem ipsum dolor sit amet consectetur. Euismod maecenas at at facilisi senectus volutpat. Id turpis nisl gravida pellentesque interdum dui ornare vel dignissim. Vel elementum mi nam amet eget habitasse eu ut. Malesuada habitasse est dictum vel.</p>
+</figure>
+</li>
+    </ul>
+    </div>
+    <span class="c-cs-lane__fade" aria-hidden="true"></span>
+  </div>
+  <div class="c-cs-lane__row">
+    <p class="c-cs-lane__pos" aria-live="polite" data-lane-pos>1 of 2 · Swipe or use arrows</p>
+    <button class="c-cs-lane__btn" type="button" aria-label="Previous option, decision 3" disabled data-lane-prev hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <button class="c-cs-lane__btn" type="button" aria-label="Next option, decision 3" data-lane-next hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+</article>
+
+</section>
+<section class="c-cs-sec" id="final" aria-labelledby="final-h" data-cs-sec data-num="03" data-nav="Final design">
+  <header class="c-cs-sec__head">
+  <p class="c-cs-eyebrow t-kicker">03 · MVP launch and final designs</p>
+  <h2 class="c-cs-sec__h" id="final-h" tabindex="-1">Three card variants and four hero states, built so marketing could run the page.</h2>
+</header>
+
+  <div class="c-cs-final">
+    <div class="c-cs-ph c-cs-ph--final" role="img" aria-label="Annotated final design:
+hero, then the card lanes,
+with numbered markers. Numbered markers match the list."><span class="c-cs-ph__label t-caption">Annotated final design:
+hero, then the card lanes,
+with numbered markers</span></div>
+    <ol class="c-cs-ann" aria-label="Annotations">
+      <li><span class="c-cs-ann__n">01</span><span class="c-cs-ann__c"><b>[Annotation]</b><span>[One line]</span></span></li>
+      <li><span class="c-cs-ann__n">02</span><span class="c-cs-ann__c"><b>[Annotation]</b><span>[One line]</span></span></li>
+      <li><span class="c-cs-ann__n">03</span><span class="c-cs-ann__c"><b>[Annotation]</b><span>[One line]</span></span></li>
+      <li><span class="c-cs-ann__n">04</span><span class="c-cs-ann__c"><b>[Annotation]</b><span>[One line]</span></span></li>
+    </ol>
+  </div>
+</section>
+<section class="c-cs-sec" id="after" aria-labelledby="after-h" data-cs-sec data-num="04" data-nav="After launch">
+  <header class="c-cs-sec__head">
+  <p class="c-cs-eyebrow t-kicker">04 · After launch improvements</p>
+  <h2 class="c-cs-sec__h" id="after-h" tabindex="-1">Lorem ipsum dolor sit amet consectetur. Ultricies euismod.</h2>
+</header>
+
+  <p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. Volutpat semper consectetur euismod egestas eu suspendisse lectus amet. Ut a faucibus quis at. Arcu odio platea fames enim blandit a a habitant diam. Amet sagittis sed tempus penatibus amet at.</p>
+  
+<figure class="c-cs-fig c-cs-fig--lg">
+  <div class="c-cs-ph" role="img" aria-label="Reference screens:
+provider apps. A month in, the page owner wanted the show title on every card."><span class="c-cs-ph__label t-caption">Reference screens:
+provider apps</span></div>
+  <figcaption class="c-cs-cap"><b class="c-cs-cap__lead">A month in, the page owner wanted the show title on every card.</b>Each provider puts its title in a different spot in its own art, and we don’t control that. We proposed one standard ratio: 16:9 on desktop and 3:4 on mobile, images scaled and never cropped, no gradient on cards, and fewer variants.</figcaption>
+</figure>
+
+  
+<figure class="c-cs-fig c-cs-fig--lg">
+  <div class="c-cs-ph" role="img" aria-label="Reference screens:
+provider apps. A month in, the page owner wanted the show title on every card."><span class="c-cs-ph__label t-caption">Reference screens:
+provider apps</span></div>
+  <figcaption class="c-cs-cap"><b class="c-cs-cap__lead">A month in, the page owner wanted the show title on every card.</b>Each provider puts its title in a different spot in its own art, and we don’t control that. We proposed one standard ratio: 16:9 on desktop and 3:4 on mobile, images scaled and never cropped, no gradient on cards, and fewer variants.</figcaption>
+</figure>
+
+</section>
+<section class="c-cs-sec" id="outcomes" aria-labelledby="outcomes-h" data-cs-sec data-num="05" data-nav="Outcomes">
+  <header class="c-cs-sec__head">
+    <p class="c-cs-eyebrow t-kicker">05 · Outcomes</p>
+    <h2 class="c-cs-sec__h" id="outcomes-h" tabindex="-1">Four numbers rose after the App Store launched.</h2>
+  </header>
+  <p class="c-cs-text">The Q4 2025 business review named the App Store a key driver of streaming activation growth and customer engagement. These are team outcomes. Each caption names what the number lines up with, which is how we read the work. Early 2026 tracking found awareness up and confidence in understanding the offer down, so some friction remains beside these lifts.</p>
+  <ul class="c-cs-metrics">
+    <li class="c-cs-metric"><p class="c-cs-metric__v">+10%</p><p class="c-cs-metric__d">Streaming-app activation rate <span>Lines up with “Activate” on every included app</span></p></li>
+
+    <li class="c-cs-metric"><p class="c-cs-metric__v">+37%</p><p class="c-cs-metric__d">A la carte upgrades and purchases <span>Lines up with an entertainment-first page</span></p></li>
+
+    <li class="c-cs-metric"><p class="c-cs-metric__v">+15%</p><p class="c-cs-metric__d">Click-through rate <span>Lines up with our navigation and entry-point placement.</span></p></li>
+
+    <li class="c-cs-metric"><p class="c-cs-metric__v">+18%</p><p class="c-cs-metric__d">TV-plan upgrades <span>Lines up with customers finding the apps in their plan.</span></p></li>
+
+  </ul>
+</section>
+<section class="c-cs-sec" id="reflection" aria-labelledby="reflection-h" data-cs-sec data-num="06" data-nav="Reflection">
+  <header class="c-cs-sec__head">
+  <p class="c-cs-eyebrow t-kicker">06 · Reflection</p>
+  <h2 class="c-cs-sec__h" id="reflection-h" tabindex="-1">I assumed we knew where the title sat in every image.</h2>
+</header>
+
+  <p class="c-cs-text">Lorem ipsum dolor sit amet consectetur. Commodo pellentesque imperdiet porttitor sagittis tincidunt arcu tellus pretium. Volutpat semper consectetur euismod egestas eu suspendisse lectus amet. Ut a faucibus quis at. Arcu odio platea fames enim blandit a a habitant diam. Amet sagittis sed tempus penatibus amet at.</p>
+  <div class="c-cs-refl">
+    <div class="c-cs-col"><h3 class="c-cs-col__h">What worked</h3><p class="c-cs-col__b">Reuse came first. I started from what engineering already had, the homepage swimlane and the Flex Banner, so a build team had less to rebuild and accessibility had less to restart. <span class="c-cs-confirm">[confirm: Anna]</span> The page owner had no designer, and fixed containers plus a guidelines file let that team add providers. 6+ launched with 0 design interventions. The long-title test paid off early. The approved card broke on my screen, before any customer saw it.</p></div>
+
+    <div class="c-cs-col"><h3 class="c-cs-col__h">What I&#39;d change</h3><p class="c-cs-col__b">The one-image system assumed we knew where the important part of each image sat. Providers place titles in different spots, and the page owner’s request a month in showed it. I’d test the system with art from several providers before launch. From the team’s list, I’d also bring user testing in from the first week, run more mobile-first tests to catch edge cases like long titles sooner, and ship the core swimlanes first, with the carousel and targeting as a fast follow.</p></div>
+
+    <div class="c-cs-col"><h3 class="c-cs-col__h">What&#39;s next</h3><p class="c-cs-col__b">By early 2026 more customers knew about the offer and fewer felt sure they understood it, and an unclear process stayed the top barrier to activating. An activation assistant is in development to address that. A subscription dashboard is also in development, and it gives customers one place to see everything their plan includes, plus any à la carte apps they bought from Spectrum.</p></div>
+
+  </div>
+</section>
+
+  <div class="c-cs-next">
+  <a class="c-cs-next__card" href="covid-test-to-treat.html" aria-label="Next case study: Covid Test to Treat. Read, 8 min.">
+    <span class="c-cs-eyebrow t-kicker">Next case study</span>
+    <span class="c-cs-next__row"><span class="c-cs-next__t">Covid Test to Treat</span> <span class="c-cs-next__btn">Read · 8 min</span></span>
+  </a>
+</div>
+
+</div>
+
+</main>
+<footer class="c-cs-footer" id="contact">
+  <div class="c-cs-footer__in">
+    <h2 class="c-cs-footer__h">Let’s talk design, code<br>or books.</h2>
+    <ul class="c-cs-footer__links">
+      <li><a href="mailto:aneiman.design@gmail.com">aneiman.design@gmail.com</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="/annaneiman-portfolio/assets/case.js" defer></script>
+</body>
 </html>

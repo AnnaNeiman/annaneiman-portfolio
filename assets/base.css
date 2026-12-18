@@ -1,0 +1,75 @@
+/* Base styles. Hand-written. Reads only from tokens.css. */
+@font-face { font-family: Inter; src: url(fonts/inter-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Inter; src: url(fonts/inter-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Inter; src: url(fonts/inter-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--type-body-family);
+  letter-spacing: var(--type-body-track);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+
+/* Type roles as classes, so a heading's level (semantics) and its look (role) stay independent. */
+.t-name     { font: var(--type-name-weight) var(--type-name-size) / var(--type-name-line) var(--type-name-family); letter-spacing: var(--type-name-track); }
+.t-title    { font: var(--type-title-weight) var(--type-title-size) / var(--type-title-line) var(--type-title-family); letter-spacing: var(--type-title-track); }
+.t-h1       { font: var(--type-h1-weight) var(--type-h1-size) / var(--type-h1-line) var(--type-h1-family); letter-spacing: var(--type-h1-track); }
+.t-h2       { font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-family); letter-spacing: var(--type-h2-track); }
+.t-h3       { font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--type-h3-family); letter-spacing: var(--type-h3-track); }
+.t-h4       { font: var(--type-h4-weight) var(--type-h4-size) / var(--type-h4-line) var(--type-h4-family); letter-spacing: var(--type-h4-track); }
+.t-number   { font: var(--type-number-weight) var(--type-number-size) / var(--type-number-line) var(--type-number-family); letter-spacing: var(--type-number-track); font-variant-numeric: lining-nums; }
+.t-count    { font: var(--type-count-weight) var(--type-count-size) / var(--type-count-line) var(--type-count-family); letter-spacing: var(--type-count-track); font-variant-numeric: lining-nums; }
+.t-body-lg  { font: var(--type-body-lg-weight) var(--type-body-lg-size) / var(--type-body-lg-line) var(--type-body-lg-family); letter-spacing: var(--type-body-lg-track); }
+.t-body     { font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--type-body-family); letter-spacing: var(--type-body-track); }
+.t-body-sm  { font: var(--type-body-sm-weight) var(--type-body-sm-size) / var(--type-body-sm-line) var(--type-body-sm-family); letter-spacing: var(--type-body-sm-track); }
+.t-label    { font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line) var(--type-label-family); letter-spacing: var(--type-label-track); }
+.t-button   { font: var(--type-button-weight) var(--type-button-size) / var(--type-button-line) var(--type-button-family); letter-spacing: var(--type-button-track); }
+.t-caption  { font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-family); letter-spacing: var(--type-caption-track); }
+.t-kicker   { font: var(--type-kicker-weight) var(--type-kicker-size) / var(--type-kicker-line) var(--type-kicker-family); letter-spacing: var(--type-kicker-track); text-transform: uppercase; }
+/* Default look for bare headings. Components override with a .t-* class. */
+h1 { font: var(--type-h1-weight) var(--type-h1-size) / var(--type-h1-line) var(--type-h1-family); letter-spacing: var(--type-h1-track); }
+h2 { font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-family); letter-spacing: var(--type-h2-track); }
+h3 { font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--type-h3-family); letter-spacing: var(--type-h3-track); }
+h4 { font: var(--type-h4-weight) var(--type-h4-size) / var(--type-h4-line) var(--type-h4-family); letter-spacing: var(--type-h4-track); }
+
+.muted { color: var(--color-text-muted); }
+.measure { max-width: var(--layout-measure); }
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: calc(var(--layout-content-max) + 2 * var(--layout-gutter));
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+  column-gap: var(--layout-column-gap);
+}
+.stack > * + * { margin-top: var(--stack-gap, var(--space-4)); }
+.section + .section { margin-top: var(--layout-section-gap); }
+
+/* Links and focus */
+a { color: inherit; text-decoration-thickness: var(--border-hairline); text-underline-offset: 4px; transition: color var(--motion-duration-fast) linear; }
+a:hover { color: var(--color-hover); text-decoration-thickness: var(--border-strong); }
+:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* Headings: kerning and ligatures on, balanced line breaks, a readable max width (2026-12-02) */
+h1, h2, h3, h4, .t-name, .t-title, .t-h1, .t-h2, .t-h3, .t-h4 { font-kerning: normal; font-feature-settings: "kern" 1, "liga" 1; text-rendering: optimizeLegibility; text-wrap: balance; }
+.t-h1, .t-h2, .t-h3, .t-h4 { max-width: 24ch; }
